@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  VEYRA CASE STUDY TEMPLATE
+  How to use:
+  1. Copy this file to case-studies/<project-name>.html and put its images in case-studies/<project-name>/.
+  2. Replace every [BRACKETED] placeholder. Delete any section you have no verified information for.
+  3. Remove the "noindex" line below, then add the page to sitemap.xml and link it from index.html (#case-studies).
+  Rules: never invent results, client names, numbers or quotes. Keep all contact on Upwork:
+  no email, phone, WhatsApp or outside forms anywhere on the page or inside images.
+-->
+<meta name="robots" content="noindex,follow">
+<title>[Project name] — [Discipline] Case Study · Veyra Graphics Hub</title>
+<meta name="description" content="[One sentence: what we designed and for whom.]">
+<link rel="canonical" href="https://yskhan124366.github.io/veyra-graphics-hub/case-studies/[project-name].html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Veyra Graphics Hub">
+<meta property="og:title" content="[Project name] — [Discipline] Case Study">
+<meta property="og:description" content="[One sentence summary]">
+<meta property="og:image" content="https://yskhan124366.github.io/veyra-graphics-hub/case-studies/[project-name]/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6EFDF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --cream:#F6EFDF; --cream-2:#FBF7EC; --sage:#A9BC96; --sage-text:#4F6641; --forest:#33482F; --ink:#2C2A22; --ink-soft:#5B5A4C; --clay-btn:#BF4D1D; --clay-dark:#B4461A; --line:rgba(44,42,34,.12); }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; font-family:'Manrope',sans-serif; color:var(--ink); background:var(--cream); -webkit-font-smoothing:antialiased; line-height:1.65; }
+  img{ max-width:100%; height:auto; display:block; }
+  a:focus-visible, button:focus-visible{ outline:3px solid var(--forest); outline-offset:3px; border-radius:6px; }
+  .skip{ position:absolute; left:16px; top:-100px; background:var(--forest); color:#fff; padding:12px 20px; border-radius:100px; font-weight:700; text-decoration:none; z-index:10; }
+  .skip:focus{ top:12px; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 28px; }
+  .bar{ position:sticky; top:0; z-index:5; background:rgba(246,239,223,.96); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .bar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:72px; }
+  .crumbs ol{ display:flex; gap:8px; list-style:none; margin:0; padding:0; font-size:13.5px; font-weight:700; color:var(--ink-soft); }
+  .crumbs li+li::before{ content:"\203A"; margin-right:8px; color:var(--sage-text); }
+  .crumbs a{ color:var(--forest); text-decoration:none; }
+  .btn{ display:inline-flex; align-items:center; min-height:44px; padding:0 22px; border-radius:100px; background:var(--clay-btn); color:#fff; font-weight:700; font-size:14px; text-decoration:none; }
+  .btn:hover{ background:#A63F16; }
+  h1, h2, h3{ font-family:'Fraunces',serif; color:var(--forest); line-height:1.15; letter-spacing:-.01em; margin:0 0 12px; }
+  h1{ font-size:clamp(38px,6vw,64px); }
+  h2{ font-size:clamp(26px,3.4vw,36px); }
+  h3{ font-size:19px; }
+  .eyebrow{ font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--clay-dark); margin-bottom:12px; display:block; }
+  .lede{ font-size:18px; color:var(--ink-soft); max-width:640px; }
+  .hero{ padding:64px 0 40px; }
+  .facts{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:32px 0 0; padding:0; list-style:none; }
+  .facts li{ background:var(--cream-2); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
+  .facts b{ display:block; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px; }
+  .cover{ margin:40px 0 0; border-radius:24px; overflow:hidden; border:1px solid var(--line); background:var(--cream-2); }
+  section.block{ padding:56px 0; border-top:1px solid var(--line); }
+  .two{ display:grid; grid-template-columns:1fr 1.4fr; gap:48px; align-items:start; }
+  .two p{ margin:0 0 14px; }
+  .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px; }
+  .card{ background:var(--cream-2); border:1px solid var(--line); border-radius:20px; padding:22px; }
+  .card p{ margin:0; color:var(--ink-soft); font-size:15px; }
+  .gallery{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:24px; }
+  .gallery figure{ margin:0; background:var(--cream-2); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+  .gallery figure.wide{ grid-column:1/-1; }
+  .gallery figcaption{ padding:12px 16px; font-size:13.5px; color:var(--ink-soft); }
+  .cta{ text-align:center; padding:64px 0; }
+  .cta p{ color:var(--ink-soft); margin:0 auto 22px; max-width:520px; }
+  footer{ background:#DDD0B3; font-size:13px; color:var(--ink-soft); padding:24px 0 calc(32px + env(safe-area-inset-bottom)); }
+  footer .wrap{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24px; align-items:center; }
+  footer a{ color:var(--forest); display:inline-flex; min-height:44px; align-items:center; }
+  @media (max-width:860px){
+    .facts{ grid-template-columns:1fr 1fr; } .two{ grid-template-columns:1fr; gap:16px; } .cards{ grid-template-columns:1fr; }
+    .gallery{ grid-template-columns:1fr; } .crumbs{ display:none; } .wrap{ padding:0 20px; } .hero{ padding:40px 0 24px; }
+  }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a href="../index.html" aria-label="Veyra Graphics Hub home"><img src="../veyra-logo.svg" alt="Veyra Graphics Hub" width="125" height="40"></a>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#case-studies">Case Studies</a></li>
+      <li><span aria-current="page">[Project name]</span></li>
+    </ol></nav>
+    <a class="btn" href="https://www.upwork.com/freelancers/~01aba0df4b78fced18" target="_blank" rel="noopener noreferrer">Hire Us on Upwork</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">[Discipline] case study</span>
+      <h1>[Project name]</h1>
+      <p class="lede">[Two sentences: what the client needed and what we designed.]</p>
+      <ul class="facts">
+        <li><b>Client</b>[Client or brand name — only with permission]</li>
+        <li><b>Industry</b>[Industry]</li>
+        <li><b>Services</b>[e.g. Packaging, dieline, artwork]</li>
+        <li><b>Deliverables</b>[e.g. Print-ready PDF, 3D mockups]</li>
+      </ul>
+      <figure class="cover">
+        <img src="[project-name]/cover.jpg" alt="[Describe the cover image]" width="1600" height="1000" fetchpriority="high">
+      </figure>
+    </div>
+  </div>
+
+  <!-- OBJECTIVE -->
+  <section class="block" aria-labelledby="objective">
+    <div class="wrap two">
+      <div><span class="eyebrow">01 · Objective</span><h2 id="objective">What the brand needed</h2></div>
+      <div><p>[The goal of the project in the client's terms: audience, channel, deadline.]</p></div>
+    </div>
+  </section>
+
+  <!-- CHALLENGE -->
+  <section class="block" aria-labelledby="challenge">
+    <div class="wrap two">
+      <div><span class="eyebrow">02 · Challenge</span><h2 id="challenge">What made it hard</h2></div>
+      <div><p>[Constraints: print specs, sizes, budget limits, existing assets, timeline.]</p></div>
+    </div>
+  </section>
+
+  <!-- STRATEGY -->
+  <section class="block" aria-labelledby="strategy">
+    <div class="wrap">
+      <span class="eyebrow">03 · Design strategy</span>
+      <h2 id="strategy">How we approached it</h2>
+      <div class="cards">
+        <div class="card"><h3>[Idea one]</h3><p>[Short explanation]</p></div>
+        <div class="card"><h3>[Idea two]</h3><p>[Short explanation]</p></div>
+        <div class="card"><h3>[Idea three]</h3><p>[Short explanation]</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXECUTION -->
+  <section class="block" aria-labelledby="execution">
+    <div class="wrap">
+      <span class="eyebrow">04 · Execution</span>
+      <h2 id="execution">The work</h2>
+      <div class="gallery">
+        <figure class="wide"><img src="[project-name]/01.jpg" alt="[Describe image]" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>[Caption]</figcaption></figure>
+        <figure><img src="[project-name]/02.jpg" alt="[Describe image]" width="800" height="800" loading="lazy" decoding="async"><figcaption>[Caption]</figcaption></figure>
+        <figure><img src="[project-name]/03.jpg" alt="[Describe image]" width="800" height="800" loading="lazy" decoding="async"><figcaption>[Caption]</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTCOME: only verified facts (e.g. "files approved by the printer first time"). Delete this section if unknown. -->
+  <section class="block" aria-labelledby="outcome">
+    <div class="wrap two">
+      <div><span class="eyebrow">05 · Outcome</span><h2 id="outcome">Where it landed</h2></div>
+      <div><p>[Verified result or delivery facts only. No invented numbers.]</p></div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="next">
+    <div class="wrap">
+      <h2 id="next">Have a similar project?</h2>
+      <p>Send us your brief on Upwork and we'll reply with questions and a timeline.</p>
+      <a class="btn" href="https://www.upwork.com/freelancers/~01aba0df4b78fced18" target="_blank" rel="noopener noreferrer">Hire Us on Upwork</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Veyra Graphics Hub</span>
+    <a href="../index.html#work">See more of our work &rarr;</a>
+    <nav aria-label="Legal"><a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></nav>
+  </div>
+</footer>
+</body>
+</html>

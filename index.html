@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -38,7 +38,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon-180.png">
 
-<link rel="preload" as="image" href="work/headphone-poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="work/headphone-poster-400.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -787,6 +787,69 @@
   .testimonials{ background:#ECE2CC; padding:80px 0 48px; }
   .contact-section.starfield{ background:linear-gradient(180deg, #E6DAC1 0%, #E1D4B9 100%); padding:48px 0 80px; }
   footer{ background:#DDD0B3; padding-top:32px; }
+
+  /* ===== Dec 2026 upgrade ===== */
+  :root{ --clay-dark:#B4461A; --clay-btn:#BF4D1D; }
+  .sr-only{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .btn-clay{ background:var(--clay-btn); }
+  @media (hover:hover){ .btn-clay:hover{ background:#A63F16; } }
+  .clients-label, .client-names span{ opacity:1; }
+  .clients-label{ color:var(--ink-soft); }
+  .nav-right{ display:flex; align-items:center; gap:10px; }
+  .brand a{ display:block; border-radius:6px; }
+  :where(a, button, summary):focus-visible{ outline:3px solid var(--forest); outline-offset:3px; }
+  .nav-links a.active{ box-shadow:inset 0 -2px 0 var(--forest); }
+  @media (max-width:560px){ .nav-cta{ display:none; } }
+  .hero-actions .btn-clay{ border:2px solid transparent; }
+
+  /* Work filters */
+  .work-filters{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:0 0 30px; }
+  .wf-btn{ font:inherit; font-size:14px; font-weight:700; color:var(--forest); background:var(--cream-2); border:1px solid var(--line);
+    border-radius:100px; padding:10px 18px; min-height:44px; cursor:pointer; transition:background .2s ease, color .2s ease, border-color .2s ease; }
+  .wf-btn.is-on{ background:var(--forest); color:#fff; border-color:var(--forest); }
+  @media (hover:hover){ .wf-btn:not(.is-on):hover{ border-color:var(--forest); } }
+  .work-card[hidden]{ display:none!important; }
+
+  /* Uniform project thumbnails: same 4:5 frame for every card */
+  .work-thumb{ aspect-ratio:4/5; max-width:none; background:var(--fill, #efe6d2); }
+  .work-thumb picture{ display:block; width:100%; height:100%; }
+  .hc picture, .about-photo picture, .cs-media picture{ display:contents; }
+  .work-thumb img{ width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .work-thumb.is-contain img{ object-fit:contain; padding:6%; }
+  @media (hover:hover){ .work-card:hover .work-thumb img{ transform:scale(1.04); } }
+  .work-card:focus-visible{ outline:3px solid var(--forest); outline-offset:4px; }
+  @media (max-width:640px){
+    .work-grid{ grid-template-columns:repeat(2,1fr)!important; gap:14px; }
+    .work-body{ padding:12px 12px 14px; }
+    .work-body .wt{ font-size:14px; }
+    .work-body .desc{ font-size:11.5px; }
+    .work-thumb .tag{ top:10px; left:10px; font-size:9.5px; padding:4px 8px; }
+    .work-arrow{ display:none!important; }
+    .wf-btn{ padding:8px 14px; font-size:13px; }
+  }
+  .video-thumb picture{ display:block; width:100%; height:100%; }
+  .video-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* Footer */
+  .footer-top{ display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; padding:8px 6px 22px; border-bottom:1px solid var(--line); }
+  .footer-brand{ display:flex; flex-direction:column; gap:8px; max-width:300px; }
+  .footer-brand p{ margin:0; font-size:13.5px; color:var(--ink-soft); }
+  .footer-nav{ display:flex; flex-wrap:wrap; gap:4px 6px; }
+  .footer-nav a, .footer-legal a{ display:inline-flex; align-items:center; min-height:44px; padding:0 10px; color:var(--forest); font-weight:600; font-size:14px; border-radius:8px; }
+  .footer-legal{ padding:0; display:flex; gap:4px; }
+  .footer-legal a{ font-weight:500; font-size:13px; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; }
+  .footer-bottom{ padding-top:14px; }
+  .rv-link{ display:inline-flex; align-items:center; min-height:44px; }
+
+  /* Scroll reveal (only when JS runs and motion is allowed) */
+  @media (prefers-reduced-motion: no-preference){
+    .js .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s); }
+    .js .reveal.is-in{ opacity:1; transform:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *, *::before, *::after{ animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -796,7 +859,7 @@
       "@type": "Person",
       "@id": "https://yskhan124366.github.io/veyra-graphics-hub/#younas-khan",
       "name": "Younas Khan",
-      "jobTitle": "Founder & Creative Designer",
+      "jobTitle": "Founder & Creative Director",
       "image": "https://yskhan124366.github.io/veyra-graphics-hub/hero-portrait.jpg",
       "url": "https://yskhan124366.github.io/veyra-graphics-hub/",
       "worksFor": { "@id": "https://yskhan124366.github.io/veyra-graphics-hub/#studio" },
@@ -808,13 +871,13 @@
       "@type": "ProfessionalService",
       "@id": "https://yskhan124366.github.io/veyra-graphics-hub/#studio",
       "name": "Veyra Graphics Hub",
-      "description": "Independent design agency for brand identity, packaging, editorial and campaign design.",
+      "description": "Independent design agency for packaging, brand identity, print and social media design.",
       "url": "https://yskhan124366.github.io/veyra-graphics-hub/",
       "logo": "https://yskhan124366.github.io/veyra-graphics-hub/veyra-logo.svg",
       "image": "https://yskhan124366.github.io/veyra-graphics-hub/og-image.jpg",
       "founder": { "@id": "https://yskhan124366.github.io/veyra-graphics-hub/#younas-khan" },
       "areaServed": ["US", "GB", "Worldwide"],
-      "knowsAbout": ["Brand identity", "Logo design", "Packaging design", "Editorial design", "Campaign artwork"],
+      "knowsAbout": ["Packaging design", "Label design", "Brand identity", "Logo design", "Print design", "Editorial design", "Social media design", "Ad creatives"],
       "sameAs": [
         "https://www.upwork.com/freelancers/~01aba0df4b78fced18"
       ]
@@ -888,27 +951,25 @@
 </script>
 </head>
 <body>
+<script>document.documentElement.classList.replace("no-js","js");</script>
 <a href="#main" class="skip-link">Skip to content</a>
 
 <header>
   <div class="nav wrap">
     <div class="brand">
-      <img src="veyra-logo.svg" alt="Veyra Graphics Hub" class="brand-logo" width="137" height="44" decoding="async">
+      <a href="#home" aria-label="Veyra Graphics Hub — back to top"><img src="veyra-logo.svg" alt="Veyra Graphics Hub" class="brand-logo" width="137" height="44" decoding="async"></a>
     </div>
-    <nav class="nav-links" id="navLinks">
-      <a href="#home" class="active" onclick="closeMenu()">Home</a>
-      <a href="#about" onclick="closeMenu()">About</a>
-      <a href="#skills" onclick="closeMenu()">Skills</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="#work" onclick="closeMenu()">Work</a>
-      <a href="#case-studies" onclick="closeMenu()">Case Study</a>
-      <a href="#video-gallery" onclick="closeMenu()">Videos</a>
-      <a href="#process" onclick="closeMenu()">Approach</a>
+      <a href="#skills" onclick="closeMenu()">Services</a>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#process" onclick="closeMenu()">Process</a>
+      <a href="#reviews" onclick="closeMenu()">Reviews</a>
       <a href="#faq" onclick="closeMenu()">FAQ</a>
-      <a href="#contact" onclick="closeMenu()">Contact</a>
     </nav>
-    <div class="nav-right" style="display:flex; align-items:center; gap:10px;">
-      <a class="btn btn-clay" href="#contact">Start a Project</a>
-      <button class="burger" id="burgerBtn" onclick="toggleMenu()" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <div class="nav-right">
+      <a class="btn btn-clay nav-cta" href="https://www.upwork.com/freelancers/~01aba0df4b78fced18" target="_blank" rel="noopener noreferrer">Hire Us on Upwork<span class="sr-only"> (opens in a new tab)</span></a>
+      <button class="burger" id="burgerBtn" onclick="toggleMenu()" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -927,20 +988,21 @@
           <li>Packaging &amp; Label Design</li>
           <li>Editorial &amp; Campaign Design</li>
         </ul>
-        <p class="lede">We are an independent design agency creating clear, thoughtful visuals that help businesses get noticed, trusted, and remembered.</p>
+        <p class="lede">We are an independent design agency for packaging, brand identity and print. We help small brands look premium on the shelf and online, with print-ready files from day one.</p>
         <!-- AVAILABILITY: update this date when it changes (also in the Contact section) -->
         <p class="hero-availability">Currently accepting new projects for Q1 2027.</p>
         <div class="hero-actions">
-          <a class="btn btn-outline" href="#contact">Start a Project</a>
+          <a class="btn btn-clay" href="#work">View Our Work</a>
+          <a class="btn btn-outline" href="https://www.upwork.com/freelancers/~01aba0df4b78fced18" target="_blank" rel="noopener noreferrer">Hire Us on Upwork<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
 
       </div>
       <div class="hero-visual">
         <a class="hero-collage" href="#work" aria-label="See our recent projects">
-          <span class="hc hc-1"><img src="work/headphone-poster.jpg" alt="Headphone campaign poster" width="736" height="920" fetchpriority="high" decoding="async"></span>
-          <span class="hc hc-2"><img src="work/amarcord-vanilla.jpg" alt="Amarcord Vanilla candle and room spray packaging" width="1080" height="1350" decoding="async"></span>
-          <span class="hc hc-3"><img src="work/mud-milk-body-love.jpg" alt="Mud &amp; Milk body butter campaign" width="682" height="852" decoding="async"></span>
-          <span class="hc hc-4"><img src="work/rubkal-hang-tags.jpg" alt="Rubkal brand hang tags" width="600" height="695" decoding="async"></span>
+          <span class="hc hc-1"><picture><source type="image/webp" srcset="work/headphone-poster-400.webp"><img src="work/headphone-poster.jpg" alt="Headphone campaign poster" width="736" height="920" fetchpriority="high" decoding="async"></picture></span>
+          <span class="hc hc-2"><picture><source type="image/webp" srcset="work/amarcord-vanilla-400.webp"><img src="work/amarcord-vanilla.jpg" alt="Amarcord Vanilla candle and room spray packaging" width="1080" height="1350" decoding="async"></picture></span>
+          <span class="hc hc-3"><picture><source type="image/webp" srcset="work/mud-milk-body-love-400.webp"><img src="work/mud-milk-body-love.jpg" alt="Mud &amp; Milk body butter campaign" width="682" height="852" decoding="async"></picture></span>
+          <span class="hc hc-4"><picture><source type="image/webp" srcset="work/rubkal-hang-tags-400.webp"><img src="work/rubkal-hang-tags.jpg" alt="Rubkal brand hang tags" width="600" height="695" decoding="async"></picture></span>
         </a>
         <div class="float-badge top"><span class="n">7+ Years Experience</span></div>
         <a class="hero-feature" href="case-studies/malaika-perfume.html">
@@ -969,7 +1031,7 @@
 <section class="about" id="about">
   <div class="wrap">
     <div class="about-panel">
-      <div class="about-photo"><img src="hero.jpg" alt="Younas Khan, founder of Veyra Graphics Hub" width="720" height="720" loading="lazy" decoding="async"></div>
+      <div class="about-photo"><picture><source type="image/webp" srcset="hero-480.webp 480w, hero.webp 720w" sizes="(max-width:980px) 90vw, 420px"><img src="hero.jpg" alt="Younas Khan, founder of Veyra Graphics Hub" width="720" height="720" loading="lazy" decoding="async"></picture></div>
       <div class="about-copy">
         <span class="eyebrow">About</span>
         <h2>About Veyra Graphics Hub</h2>
@@ -1009,47 +1071,47 @@
     <div class="section-head">
       <span class="eyebrow">What we do</span>
       <h2>Skills &amp; Services</h2>
-      <p>A focused set of design services, each grounded in real project experience.</p>
+      <p>Four focused services, each backed by real client and print-production experience.</p>
     </div>
     <div class="skills-grid">
       <div class="skill-card">
+        <div class="skill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/><path d="m7.5 5.5 9 5"/></svg></div>
+        <h3>Packaging &amp; Labels</h3>
+        <div class="desc">Boxes, labels and pouches with correct dielines, bleed and CMYK, ready for your printer.</div>
+        <ul class="skill-check">
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Product boxes &amp; dielines</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Bottle &amp; jar labels</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> 3D packaging mockups</li>
+        </ul>
+      </div>
+      <div class="skill-card">
         <div class="skill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
         <h3>Brand Identity</h3>
-        <div class="desc">Logos, type systems, and visual guidelines built to last.</div>
+        <div class="desc">Logos and visual systems that keep a brand consistent everywhere it appears.</div>
         <ul class="skill-check">
           <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Logo design</li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Style guides</li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Brand boards</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Brand guidelines</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Business cards &amp; stationery</li>
         </ul>
       </div>
       <div class="skill-card">
-        <div class="skill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></div>
-        <h3>Editorial Design</h3>
-        <div class="desc">Magazine covers and layouts with strong typographic presence.</div>
+        <div class="skill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></div>
+        <h3>Print &amp; Editorial</h3>
+        <div class="desc">Print pieces with strong typography, prepared to the press specs you need.</div>
         <ul class="skill-check">
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Magazine covers</li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Layout design</li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Typography</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Calendars &amp; brochures</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Covers &amp; page layouts</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Event &amp; wedding stationery</li>
         </ul>
       </div>
       <div class="skill-card">
-        <div class="skill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M5 16.5c.6-1.2 1.7-2 3-2s2.4.8 3 2"/><line x1="14" y1="10" x2="19" y2="10"/><line x1="14" y1="14" x2="19" y2="14"/></svg></div>
-        <h3>Personal Branding</h3>
-        <div class="desc">Bio and intro pages that give a portfolio its first impression.</div>
+        <div class="skill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div>
+        <h3>Social Media &amp; Ads</h3>
+        <div class="desc">Campaign visuals and templates that stop the scroll and stay on brand.</div>
         <ul class="skill-check">
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Bio pages</li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Portfolio design</li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Business cards</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <div class="skill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
-        <h3>Campaign Artwork</h3>
-        <div class="desc">Seasonal and promotional design built to catch the eye.</div>
-        <ul class="skill-check">
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Social campaigns</li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Ad creatives</li>
-          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Packaging</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Posts &amp; carousels</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Ad creatives &amp; posters</li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> YouTube banners &amp; thumbnails</li>
         </ul>
       </div>
     </div>
@@ -1078,134 +1140,143 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Selected work</span>
-      <h2>Recent Projects</h2>
-      <p>Logos, brand identity, packaging, social media, and campaign work for wellness, beauty, lifestyle, and consumer brands.</p>
+      <h2>Selected Projects</h2>
+      <p>Packaging, brand identity, print, social media and campaign work for wellness, beauty, lifestyle and consumer brands. Tap any project to see it larger.</p>
     </div>
+    <div class="work-filters" role="group" aria-label="Filter projects by category">
+      <button type="button" class="wf-btn is-on" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="wf-btn" data-filter="packaging" aria-pressed="false">Packaging</button>
+      <button type="button" class="wf-btn" data-filter="brand" aria-pressed="false">Brand Identity</button>
+      <button type="button" class="wf-btn" data-filter="print" aria-pressed="false">Print</button>
+      <button type="button" class="wf-btn" data-filter="campaign" aria-pressed="false">Campaigns</button>
+      <button type="button" class="wf-btn" data-filter="social" aria-pressed="false">Social Media</button>
+    </div>
+    <p class="sr-only" id="workCount" aria-live="polite"></p>
     <div class="work-grid">
-      <button type="button" class="work-card" data-img="work/veyra-2027-calendar-board.jpg" data-title="2027 Bilingual Wall Calendar" data-alt="2027 Arabic and English wall calendar: full layout, design details and mockups" aria-label="View project: 2027 Bilingual Wall Calendar">
-        <span class="work-thumb"><span class="tag">Print Design</span><img src="work/veyra-2027-calendar.jpg" alt="2027 Arabic and English wall calendar on a desk next to a laptop" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="print" data-img="work/veyra-2027-calendar-board.jpg" data-title="2027 Bilingual Wall Calendar" data-alt="2027 Arabic and English wall calendar: full layout, design details and mockups">
+        <span class="work-thumb is-contain" style="--fill:#f2efea"><span class="tag">Print</span><picture><source type="image/webp" srcset="work/veyra-2027-calendar-400.webp 400w, work/veyra-2027-calendar.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/veyra-2027-calendar.jpg" alt="2027 Arabic and English wall calendar on a desk next to a laptop" width="800" height="599" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">2027 Bilingual Wall Calendar</span><span class="desc">A3 Arabic &amp; English calendar, Gregorian + Hijri</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/chai-green-tea-box.jpg" data-title="Chái Wellness Green Tea" data-alt="Chái Wellness Green Tea" aria-label="View project: Chái Wellness Green Tea">
-        <span class="work-thumb"><span class="tag">Packaging</span><img src="work/chai-green-tea-box.jpg" alt="Chái Wellness Green Tea" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="packaging" data-img="work/chai-green-tea-box.jpg" data-title="Chái Wellness Green Tea" data-alt="Chái Wellness Green Tea">
+        <span class="work-thumb is-contain" style="--fill:#ffffff"><span class="tag">Packaging</span><picture><source type="image/webp" srcset="work/chai-green-tea-box-400.webp 400w, work/chai-green-tea-box.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/chai-green-tea-box.jpg" alt="Chái Wellness green tea box shown as a flat dieline" width="736" height="519" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Chái Wellness Green Tea</span><span class="desc">Supplement box packaging and dieline</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/naturix-greens-label.jpg" data-title="Naturix Greens Detox Juice" data-alt="Naturix Greens Detox Juice" aria-label="View project: Naturix Greens Detox Juice">
-        <span class="work-thumb"><span class="tag">Packaging</span><img src="work/naturix-greens-label.jpg" alt="Naturix Greens Detox Juice" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="packaging" data-img="work/naturix-greens-label.jpg" data-title="Naturix Greens Detox Juice" data-alt="Naturix Greens Detox Juice">
+        <span class="work-thumb is-contain" style="--fill:#c7cf9e"><span class="tag">Packaging</span><picture><source type="image/webp" srcset="work/naturix-greens-label-400.webp 400w, work/naturix-greens-label.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/naturix-greens-label.jpg" alt="Naturix Greens detox juice bottle label with nutrition panel" width="735" height="445" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Naturix Greens Detox Juice</span><span class="desc">Bottle label with nutrition panel</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/blueberry-drink-ad.jpg" data-title="Blueberry Natural Drink" data-alt="Blueberry Natural Drink" aria-label="View project: Blueberry Natural Drink">
-        <span class="work-thumb"><span class="tag">Campaign</span><img src="work/blueberry-drink-ad.jpg" alt="Blueberry Natural Drink" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="campaign" data-img="work/blueberry-drink-ad.jpg" data-title="Blueberry Natural Drink" data-alt="Blueberry Natural Drink">
+        <span class="work-thumb"><span class="tag">Campaign</span><picture><source type="image/webp" srcset="work/blueberry-drink-ad-400.webp 400w, work/blueberry-drink-ad.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/blueberry-drink-ad.jpg" alt="Blueberry natural drink can surrounded by blueberries" width="736" height="970" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Blueberry Natural Drink</span><span class="desc">Product ad for a canned beverage</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/hydrating-shampoo-ingredients.jpg" data-title="Hydrating Shampoo" data-alt="Hydrating Shampoo" aria-label="View project: Hydrating Shampoo">
-        <span class="work-thumb"><span class="tag">Product feature</span><img src="work/hydrating-shampoo-ingredients.jpg" alt="Hydrating Shampoo" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="campaign" data-img="work/hydrating-shampoo-ingredients.jpg" data-title="Hydrating Shampoo" data-alt="Hydrating Shampoo">
+        <span class="work-thumb is-contain" style="--fill:#ffffff"><span class="tag">Product feature</span><picture><source type="image/webp" srcset="work/hydrating-shampoo-ingredients-400.webp 400w, work/hydrating-shampoo-ingredients.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/hydrating-shampoo-ingredients.jpg" alt="Hydrating shampoo bottle with its key ingredients called out" width="800" height="800" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Hydrating Shampoo</span><span class="desc">Ingredient breakdown visual</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/wedding-stationery.jpg" data-title="K&amp;J Wedding Stationery" data-alt="K&amp;J Wedding Stationery" aria-label="View project: K&amp;J Wedding Stationery">
-        <span class="work-thumb"><span class="tag">Print</span><img src="work/wedding-stationery.jpg" alt="K&amp;J Wedding Stationery" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="print" data-img="work/wedding-stationery.jpg" data-title="K&amp;J Wedding Stationery" data-alt="K&amp;J Wedding Stationery">
+        <span class="work-thumb"><span class="tag">Print</span><picture><source type="image/webp" srcset="work/wedding-stationery-400.webp 400w, work/wedding-stationery.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/wedding-stationery.jpg" alt="K&amp;J wedding RSVP card, sticker and thank-you card" width="736" height="1104" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">K&amp;J Wedding Stationery</span><span class="desc">RSVP card, sticker, and thank-you card</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/beauty-salon-cards.jpg" data-title="Beauty Salon Business Cards" data-alt="Beauty Salon Business Cards" aria-label="View project: Beauty Salon Business Cards">
-        <span class="work-thumb"><span class="tag">Print</span><img src="work/beauty-salon-cards.jpg" alt="Beauty Salon Business Cards" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="print" data-img="work/beauty-salon-cards.jpg" data-title="Beauty Salon Business Cards" data-alt="Beauty Salon Business Cards">
+        <span class="work-thumb is-contain" style="--fill:#e5e6ea"><span class="tag">Print</span><picture><source type="image/webp" srcset="work/beauty-salon-cards-400.webp 400w, work/beauty-salon-cards.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/beauty-salon-cards.jpg" alt="Two-sided beauty salon business cards with a QR code" width="736" height="552" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Beauty Salon Business Cards</span><span class="desc">Two-sided card with QR code</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/rubkal-hang-tags.jpg" data-title="Rubkal Hang Tags" data-alt="Rubkal Hang Tags" aria-label="View project: Rubkal Hang Tags">
-        <span class="work-thumb"><span class="tag">Brand identity</span><img src="work/rubkal-hang-tags.jpg" alt="Rubkal Hang Tags" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="brand" data-img="work/rubkal-hang-tags.jpg" data-title="Rubkal Hang Tags" data-alt="Rubkal Hang Tags">
+        <span class="work-thumb"><span class="tag">Brand identity</span><picture><source type="image/webp" srcset="work/rubkal-hang-tags-400.webp 400w, work/rubkal-hang-tags.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/rubkal-hang-tags.jpg" alt="Rubkal eco beauty brand hang tags" width="600" height="695" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Rubkal Hang Tags</span><span class="desc">Hang tags for an eco beauty brand</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/headphone-poster.jpg" data-title="Headphone Poster" data-alt="Headphone Poster" aria-label="View project: Headphone Poster">
-        <span class="work-thumb"><span class="tag">Campaign</span><img src="work/headphone-poster.jpg" alt="Headphone Poster" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="campaign" data-img="work/headphone-poster.jpg" data-title="Headphone Poster" data-alt="Headphone Poster">
+        <span class="work-thumb"><span class="tag">Campaign</span><picture><source type="image/webp" srcset="work/headphone-poster-400.webp 400w, work/headphone-poster.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/headphone-poster.jpg" alt="“Style Meets Sound” headphone product poster" width="736" height="920" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Headphone Poster</span><span class="desc">"Style Meets Sound" product poster</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/corano-chair-ad.jpg" data-title="Corano Andorra" data-alt="Corano Andorra" aria-label="View project: Corano Andorra">
-        <span class="work-thumb"><span class="tag">Campaign</span><img src="work/corano-chair-ad.jpg" alt="Corano Andorra" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="campaign" data-img="work/corano-chair-ad.jpg" data-title="Corano Andorra" data-alt="Corano Andorra">
+        <span class="work-thumb"><span class="tag">Campaign</span><picture><source type="image/webp" srcset="work/corano-chair-ad-400.webp 400w, work/corano-chair-ad.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/corano-chair-ad.jpg" alt="Corano Andorra leather lounge chair advert" width="736" height="981" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Corano Andorra</span><span class="desc">Furniture ad for a leather lounge chair</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/mittal-optics-logo.jpg" data-title="Mittal Optics" data-alt="Mittal Optics" aria-label="View project: Mittal Optics">
-        <span class="work-thumb"><span class="tag">Logo</span><img src="work/mittal-optics-logo.jpg" alt="Mittal Optics" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="brand" data-img="work/mittal-optics-logo.jpg" data-title="Mittal Optics" data-alt="Mittal Optics">
+        <span class="work-thumb is-contain" style="--fill:#ffffff"><span class="tag">Logo</span><picture><source type="image/webp" srcset="work/mittal-optics-logo-400.webp 400w, work/mittal-optics-logo.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/mittal-optics-logo.jpg" alt="Mittal Optics eyewear store logo with tagline" width="720" height="720" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Mittal Optics</span><span class="desc">Logo and tagline for an eyewear store</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/dexlomri-merch.jpg" data-title="Dexlomri" data-alt="Dexlomri" aria-label="View project: Dexlomri">
-        <span class="work-thumb"><span class="tag">Brand identity</span><img src="work/dexlomri-merch.jpg" alt="Dexlomri" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="brand" data-img="work/dexlomri-merch.jpg" data-title="Dexlomri" data-alt="Dexlomri">
+        <span class="work-thumb"><span class="tag">Brand identity</span><picture><source type="image/webp" srcset="work/dexlomri-merch-400.webp 400w, work/dexlomri-merch.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/dexlomri-merch.jpg" alt="Dexlomri branded mugs, caps, hoodies and stationery" width="736" height="981" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Dexlomri</span><span class="desc">Branded merchandise and stationery</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/amarcord-vanilla.jpg" data-title="Amarcord Vanilla" data-alt="Amarcord Vanilla" aria-label="View project: Amarcord Vanilla">
-        <span class="work-thumb"><span class="tag">Packaging</span><img src="work/amarcord-vanilla.jpg" alt="Amarcord Vanilla" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="packaging" data-img="work/amarcord-vanilla.jpg" data-title="Amarcord Vanilla" data-alt="Amarcord Vanilla">
+        <span class="work-thumb"><span class="tag">Packaging</span><picture><source type="image/webp" srcset="work/amarcord-vanilla-400.webp 400w, work/amarcord-vanilla.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/amarcord-vanilla.jpg" alt="Amarcord Vanilla candle and room spray labels" width="800" height="1000" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Amarcord Vanilla</span><span class="desc">Candle and room spray labels</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/seo-webinar-carousel.jpg" data-title="SEO Webinar Carousel" data-alt="SEO Webinar Carousel" aria-label="View project: SEO Webinar Carousel">
-        <span class="work-thumb"><span class="tag">Social media</span><img src="work/seo-webinar-carousel.jpg" alt="SEO Webinar Carousel" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="social" data-img="work/seo-webinar-carousel.jpg" data-title="SEO Webinar Carousel" data-alt="SEO Webinar Carousel">
+        <span class="work-thumb is-contain" style="--fill:#ff9a32"><span class="tag">Social media</span><picture><source type="image/webp" srcset="work/seo-webinar-carousel-400.webp 400w, work/seo-webinar-carousel.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/seo-webinar-carousel.jpg" alt="Six-slide Instagram carousel for an SEO webinar" width="800" height="800" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">SEO Webinar Carousel</span><span class="desc">Six-slide Instagram carousel</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/ecoflow-keep-it-cool.jpg" data-title="EcoFlow &quot;Keep It Cool&quot;" data-alt="EcoFlow Keep It Cool" aria-label="View project: EcoFlow &quot;Keep It Cool&quot;">
-        <span class="work-thumb"><span class="tag">Campaign</span><img src="work/ecoflow-keep-it-cool.jpg" alt="EcoFlow Keep It Cool" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="campaign" data-img="work/ecoflow-keep-it-cool.jpg" data-title="EcoFlow &quot;Keep It Cool&quot;" data-alt="EcoFlow Keep It Cool">
+        <span class="work-thumb"><span class="tag">Campaign</span><picture><source type="image/webp" srcset="work/ecoflow-keep-it-cool-400.webp 400w, work/ecoflow-keep-it-cool.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/ecoflow-keep-it-cool.jpg" alt="EcoFlow “Keep It Cool” split-scene ad for a portable cooler" width="736" height="736" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">EcoFlow "Keep It Cool"</span><span class="desc">Split-scene ad for a portable cooler</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/dyson-purifier-poster.jpg" data-title="Dyson Purifier Cool" data-alt="Dyson Purifier Cool" aria-label="View project: Dyson Purifier Cool">
-        <span class="work-thumb"><span class="tag">Product feature</span><img src="work/dyson-purifier-poster.jpg" alt="Dyson Purifier Cool" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="campaign" data-img="work/dyson-purifier-poster.jpg" data-title="Dyson Purifier Cool" data-alt="Dyson Purifier Cool">
+        <span class="work-thumb"><span class="tag">Product feature</span><picture><source type="image/webp" srcset="work/dyson-purifier-poster-400.webp 400w, work/dyson-purifier-poster.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/dyson-purifier-poster.jpg" alt="Dyson Purifier Cool feature poster listing product benefits" width="736" height="920" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Dyson Purifier Cool</span><span class="desc">Feature poster with product benefits</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/mud-milk-body-love.jpg" data-title="Mud &amp; Milk Body Love" data-alt="Mud &amp; Milk Body Love" aria-label="View project: Mud &amp; Milk Body Love">
-        <span class="work-thumb"><span class="tag">Campaign</span><img src="work/mud-milk-body-love.jpg" alt="Mud &amp; Milk Body Love" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="campaign" data-img="work/mud-milk-body-love.jpg" data-title="Mud &amp; Milk Body Love" data-alt="Mud &amp; Milk Body Love">
+        <span class="work-thumb"><span class="tag">Campaign</span><picture><source type="image/webp" srcset="work/mud-milk-body-love-400.webp 400w, work/mud-milk-body-love.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/mud-milk-body-love.jpg" alt="Mud &amp; Milk body butter campaign visual" width="682" height="852" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Mud &amp; Milk Body Love</span><span class="desc">Body butter campaign visual</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
-      <button type="button" class="work-card" data-img="work/homizy-billboard.jpg" data-title="Homizy Dishwash" data-alt="Homizy Dishwash" aria-label="View project: Homizy Dishwash">
-        <span class="work-thumb"><span class="tag">Campaign</span><img src="work/homizy-billboard.jpg" alt="Homizy Dishwash" width="500" height="500" loading="lazy" decoding="async"></span>
+      <button type="button" class="work-card" data-cat="campaign" data-img="work/homizy-billboard.jpg" data-title="Homizy Dishwash" data-alt="Homizy Dishwash">
+        <span class="work-thumb"><span class="tag">Campaign</span><picture><source type="image/webp" srcset="work/homizy-billboard-400.webp 400w, work/homizy-billboard.webp 800w" sizes="(max-width:640px) 46vw, (max-width:980px) 45vw, 380px"><img src="work/homizy-billboard.jpg" alt="Homizy dishwash billboard on a city street" width="800" height="1067" loading="lazy" decoding="async"></picture></span>
         <span class="work-body">
           <span><span class="wt">Homizy Dishwash</span><span class="desc">Outdoor billboard ad</span></span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
+          <span class="work-arrow" aria-hidden="true">↗</span><span class="sr-only"> — view larger</span>
         </span>
       </button>
     </div>
@@ -1221,7 +1292,7 @@
     </div>
     <article class="cs-card">
       <a class="cs-media" href="case-studies/malaika-perfume.html" aria-label="Open the Malaika Perfume case study">
-        <img src="case-studies/malaika/21.jpg" alt="Malaika Perfume window carton, product box and round sticker" width="2400" height="1678" loading="lazy" decoding="async" style="object-position:50% 60%">
+        <picture><source type="image/webp" srcset="case-studies/malaika/21-1200.webp"><img src="case-studies/malaika/21.jpg" alt="Malaika Perfume window carton, product box and round sticker" width="2400" height="1678" loading="lazy" decoding="async" style="object-position:50% 60%"></picture>
         <span class="tag">Concept render</span>
       </a>
       <div class="cs-body">
@@ -1253,6 +1324,8 @@
      Keep width="640" height="360" on the image and update aria-label="Play video: ...".
   Videos are never loaded until a visitor clicks a card, and thumbnails are lazy-loaded,
   so this section has very little impact on initial page load speed.
+  Keep videos at 1280x720, H.264, with +faststart (ffmpeg -crf 26 -movflags +faststart) so they start quickly.
+  Never show an email, phone number or other off-Upwork contact inside a video (Upwork policy).
 -->
 <section class="video-gallery" id="video-gallery">
   <div class="wrap">
@@ -1263,27 +1336,27 @@
     </div>
     <div class="video-grid">
       <button class="video-card" type="button" data-video="videos/product-feature-comparison.mp4" data-title="Product Feature Comparison" aria-label="Play video: Product Feature Comparison">
-        <span class="video-thumb"><img src="videos/thumb-1.jpg" alt="Product Feature Comparison infographic thumbnail" width="640" height="360" loading="lazy" decoding="async"><span class="tag">Infographic</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
+        <span class="video-thumb"><picture><source srcset="videos/poster-product-feature-comparison.webp" type="image/webp"><img src="videos/poster-product-feature-comparison.jpg" alt="Product Feature Comparison infographic thumbnail" width="800" height="450" loading="lazy" decoding="async"></picture><span class="tag">Infographic</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
         <span class="video-body"><span class="vt">Product Feature Comparison</span><span class="desc">Animated infographic presentation comparing product features</span></span>
       </button>
       <button class="video-card" type="button" data-video="videos/design-process.mp4" data-title="Our Design Process" aria-label="Play video: Our Design Process">
-        <span class="video-thumb"><img src="videos/thumb-2.jpg" alt="Our Design Process video thumbnail" width="640" height="360" loading="lazy" decoding="async"><span class="tag">Process</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
+        <span class="video-thumb"><picture><source srcset="videos/poster-design-process.webp" type="image/webp"><img src="videos/poster-design-process.jpg" alt="Our Design Process video thumbnail" width="800" height="450" loading="lazy" decoding="async"></picture><span class="tag">Process</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
         <span class="video-body"><span class="vt">Our Design Process</span><span class="desc">10 steps from client brief to print-ready files</span></span>
       </button>
       <button class="video-card" type="button" data-video="videos/campaign-animation.mp4" data-title="Campaign Animation" aria-label="Play video: Campaign Animation">
-        <span class="video-thumb"><img src="videos/thumb-3.jpg" alt="Campaign Animation video thumbnail" width="640" height="360" loading="lazy" decoding="async"><span class="tag">Campaign</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
+        <span class="video-thumb"><picture><source srcset="videos/poster-campaign-animation.webp" type="image/webp"><img src="videos/poster-campaign-animation.jpg" alt="Campaign Animation video thumbnail" width="800" height="450" loading="lazy" decoding="async"></picture><span class="tag">Campaign</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
         <span class="video-body"><span class="vt">Campaign Animation</span><span class="desc">Motion graphics for a seasonal promotion</span></span>
       </button>
       <button class="video-card" type="button" data-video="videos/reel-4.mp4" data-title="Packaging Design Process" aria-label="Play video: Packaging Design Process">
-        <span class="video-thumb"><img src="data:image/jpeg;base64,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" alt="Packaging Design Process video thumbnail" width="640" height="360" loading="lazy" decoding="async"><span class="tag">Packaging</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
+        <span class="video-thumb"><picture><source srcset="videos/poster-reel-4.webp" type="image/webp"><img src="videos/poster-reel-4.jpg" alt="Packaging Design Process video thumbnail" width="800" height="450" loading="lazy" decoding="async"></picture><span class="tag">Packaging</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
         <span class="video-body"><span class="vt">Packaging Design Process</span><span class="desc">From concept to final packaging</span></span>
       </button>
       <button class="video-card" type="button" data-video="videos/reel-5.mp4" data-title="Behind the Scenes" aria-label="Play video: Behind the Scenes">
-        <span class="video-thumb"><img src="videos/reel-5-thumb.jpg" alt="Behind the Scenes video thumbnail" width="640" height="360" loading="lazy" decoding="async"><span class="tag">Behind the scenes</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
+        <span class="video-thumb"><picture><source srcset="videos/poster-reel-5.webp" type="image/webp"><img src="videos/poster-reel-5.jpg" alt="Behind the Scenes video thumbnail" width="800" height="450" loading="lazy" decoding="async"></picture><span class="tag">Behind the scenes</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
         <span class="video-body"><span class="vt">Behind the Scenes</span><span class="desc">A day inside the design workspace</span></span>
       </button>
       <button class="video-card" type="button" data-video="videos/reel-6.mp4" data-title="2026 Showreel" aria-label="Play video: 2026 Showreel">
-        <span class="video-thumb"><img src="videos/reel-6-thumb.jpg" alt="2026 Showreel video thumbnail" width="640" height="360" loading="lazy" decoding="async"><span class="tag">Showreel</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
+        <span class="video-thumb"><picture><source srcset="videos/poster-reel-6.webp" type="image/webp"><img src="videos/poster-reel-6.jpg" alt="2026 Showreel video thumbnail" width="800" height="450" loading="lazy" decoding="async"></picture><span class="tag">Showreel</span><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>
         <span class="video-body"><span class="vt">2026 Showreel</span><span class="desc">A highlight reel of recent project work</span></span>
       </button>
     </div>
@@ -1475,28 +1548,68 @@
 
 <footer>
   <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="veyra-logo.svg" alt="Veyra Graphics Hub" width="137" height="44" loading="lazy" decoding="async">
+        <p>Packaging, brand identity and print design for brands worldwide.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#work">Work</a>
+        <a href="#skills">Services</a>
+        <a href="case-studies/malaika-perfume.html">Case Study</a>
+        <a href="#video-gallery">Videos</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-clay" href="https://www.upwork.com/freelancers/~01aba0df4b78fced18" target="_blank" rel="noopener noreferrer">Hire Us on Upwork<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
     <div class="footer-bottom">
       <div>© 2026 Veyra Graphics Hub</div>
-      <div>Graphic Design &amp; Visual Identity</div>
+      <!-- Paths are relative so they work on GitHub Pages (a leading "/" would point outside this site). -->
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
     </div>
-    <!-- Paths are relative so they work on GitHub Pages (a leading "/" would point outside this site). -->
-    <nav class="footer-legal" aria-label="Legal">
-      <a href="privacy.html">Privacy</a> ·
-      <a href="terms.html">Terms</a> ·
-      <a href="#contact">Contact</a>
-    </nav>
   </div>
 </footer>
 
 <script>
   function toggleMenu(){
-    document.getElementById('navLinks').classList.toggle('open');
-    document.getElementById('burgerBtn').classList.toggle('active');
+    const open = document.getElementById('navLinks').classList.toggle('open');
+    const b = document.getElementById('burgerBtn');
+    b.classList.toggle('active', open);
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
   function closeMenu(){
     document.getElementById('navLinks').classList.remove('open');
-    document.getElementById('burgerBtn').classList.remove('active');
+    const b = document.getElementById('burgerBtn');
+    b.classList.remove('active');
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-label', 'Open menu');
   }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.getElementById('navLinks').classList.contains('open')){ closeMenu(); document.getElementById('burgerBtn').focus(); }
+  });
+  // Modals: move focus in, keep it inside, and return it to the card that opened them
+  let lastFocus = null;
+  function trapFocus(modal){
+    lastFocus = document.activeElement;
+    const f = modal.querySelector('button');
+    if (f) setTimeout(() => f.focus(), 30);
+  }
+  function releaseFocus(){ if (lastFocus && lastFocus.focus) lastFocus.focus(); lastFocus = null; }
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const m = document.querySelector('.video-modal.open, .image-modal.open');
+    if (!m) return;
+    const els = [...m.querySelectorAll('button, video[controls], [href]')].filter(el => el.offsetParent !== null);
+    if (!els.length) return;
+    const first = els[0], last = els[els.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
 
   // VIDEO GALLERY MODAL — video only loads when a card is actually clicked
   const videoModal = document.getElementById('videoModal');
@@ -1533,6 +1646,7 @@
     videoModal.classList.add('open');
     document.body.classList.add('modal-open');
     document.body.style.overflow = 'hidden';
+    trapFocus(videoModal);
     loadAndPlay(src);
   }
   function closeVideoModal(){
@@ -1543,6 +1657,7 @@
     videoModal.classList.remove('open');
     document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
+    releaseFocus();
   }
 
   videoModalPlayer.addEventListener('loadeddata', hideVideoStatus);
@@ -1585,12 +1700,14 @@
     imageModal.classList.add('open');
     document.body.classList.add('modal-open');
     document.body.style.overflow = 'hidden';
+    trapFocus(imageModal);
   }
   function closeImageModal(){
     imageModal.classList.remove('open');
     document.body.classList.remove('modal-open');
     imageModalPic.removeAttribute('src');
     document.body.style.overflow = '';
+    releaseFocus();
   }
   document.querySelectorAll('.work-card').forEach(card => {
     card.addEventListener('click', () => {
@@ -1609,34 +1726,59 @@
   document.addEventListener('touchstart', function(){}, {passive:true});
 
 
-  // Active nav link on scroll
-  const sections = document.querySelectorAll('section[id], footer[id]');
+  // Active nav link on scroll (sections without a link light up their group)
+  const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = 'home';
+  const group = { 'case-studies':'work', 'video-gallery':'work', 'testimonials':'process', 'contact':'faq' };
+  let navTick = false;
+  function updateNav(){
+    navTick = false;
+    let current = '';
     sections.forEach(sec => {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= 120 && rect.bottom >= 120) current = sec.id;
+      const r = sec.getBoundingClientRect();
+      if (r.top <= 140 && r.bottom >= 140) current = group[sec.id] || sec.id;
     });
     navLinks.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      const on = a.getAttribute('href') === '#' + current;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
-  });
-
-  // Small confirmation toast
-  function showEmailToast(msg){
-    let toast = document.getElementById('emailToast');
-    if (!toast){
-      toast = document.createElement('div');
-      toast.id = 'emailToast';
-      document.body.appendChild(toast);
-    }
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toast._hideTimer);
-    toast._hideTimer = setTimeout(() => toast.classList.remove('show'), 4000);
   }
+  window.addEventListener('scroll', () => { if (!navTick){ navTick = true; requestAnimationFrame(updateNav); } }, { passive:true });
+  updateNav();
 
+
+  // Project filters
+  (function(){
+    const btns = document.querySelectorAll('.wf-btn');
+    const cards = document.querySelectorAll('.work-card');
+    const count = document.getElementById('workCount');
+    btns.forEach(b => b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      btns.forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      let n = 0;
+      cards.forEach(c => { const show = f === 'all' || c.dataset.cat === f; c.hidden = !show; if (show) n++; });
+      if (count) count.textContent = n + (n === 1 ? ' project' : ' projects') + ' shown';
+    }));
+  })();
+  // Gentle scroll reveal (skipped when the visitor prefers reduced motion)
+  (function(){
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const groups = ['.section-head', '.about-panel', '.pillar', '.skill-card', '.tool-badge', '.work-filters', '.work-card',
+      '.cs-card', '.video-card', '.process-head', '.process-card, .process-grid > *', '.test-card', '.rv-card', '.faq-item', '.contact-panel'];
+    const els = [];
+    groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
+      if (el.closest('.hero')) return;
+      el.classList.add('reveal');
+      el.style.setProperty('--d', (Math.min(i % 4, 3) * 0.07) + 's');
+      els.push(el);
+    }));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { rootMargin:'0px 0px -8% 0px', threshold:0.08 });
+    els.forEach(el => io.observe(el));
+  })();
   // Hero logo pattern follows the mouse (desktop only, respects reduced motion)
   (function(){
     const hero = document.getElementById('home');
