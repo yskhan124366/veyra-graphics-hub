@@ -811,6 +811,46 @@
   .contact-section.starfield{ background:linear-gradient(180deg, #E6DAC1 0%, #E1D4B9 100%); padding:48px 0 80px; }
   footer{ background:#DDD0B3; padding-top:32px; }
 
+
+  /* ===== Dark pill navigation bar (Dec 2026) ===== */
+  .navbar{ --bar:#2C2A22; --bar-2:#3A372D; --nb-ink:rgba(246,239,223,.72); --nb-on:#F6EFDF; --nb-accent:#E1683B;
+    display:flex; align-items:center; gap:10px; background:var(--bar); border-radius:100px; padding:6px 10px 6px 6px;
+    box-shadow:0 18px 34px -20px rgba(44,42,34,.75), inset 0 1px 0 rgba(255,255,255,.06); }
+  .nb-home{ flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center;
+    background:var(--bar-2); box-shadow:inset 0 2px 6px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.06); transition:transform .2s ease; }
+  .nb-home img{ width:34px; height:34px; display:block; }
+  .nb-track{ position:relative; display:flex; align-items:stretch; }
+  .nb-wave{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+  .nb-fill{ fill:var(--bar-2); }
+  .nb-line{ fill:none; stroke:var(--nb-accent); stroke-width:1.6; stroke-linecap:round; }
+  .navbar .nl{ position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    min-width:66px; padding:7px 10px 9px; border-radius:16px; background:none!important; box-shadow:none!important;
+    color:var(--nb-ink); font-size:12px; font-weight:600; letter-spacing:.01em; transition:color .25s ease; }
+  .navbar .nl .ni{ width:19px; height:19px; transition:transform .3s ease, color .25s ease; }
+  .navbar .nl .nd{ width:4px; height:4px; border-radius:50%; background:var(--nb-accent); opacity:0; transform:scale(0); transition:opacity .25s ease, transform .25s ease; }
+  .navbar .nl.active{ color:var(--nb-on); }
+  .navbar .nl.active .ni{ color:var(--nb-accent); transform:translateY(-1px); }
+  .navbar .nl.active .nd{ opacity:1; transform:scale(1); }
+  @media (hover:hover){ .navbar .nl:hover{ color:var(--nb-on); } .nb-home:hover{ transform:scale(1.05); } }
+  .navbar a:focus-visible{ outline:2px solid var(--nb-accent); outline-offset:2px; }
+  @media (max-width:1180px) and (min-width:981px){ .navbar .nl{ min-width:54px; padding:7px 6px 9px; font-size:11.5px; } }
+  /* Phones and tablets: the same bar sits at the bottom of the screen */
+  @media (max-width:980px){
+    header{ -webkit-backdrop-filter:none!important; backdrop-filter:none!important; background:rgba(246,239,223,.97)!important; }
+    .burger{ display:none!important; }
+    .mobile-cta{ display:none!important; }
+    .nav-cta{ display:inline-flex!important; }
+    .navbar{ display:flex!important; position:fixed; z-index:80; top:auto; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom));
+      flex-direction:row; border:0; padding:6px; gap:6px; }
+    .navbar .nb-home{ flex:none; width:46px!important; height:46px; padding:0!important; border:0!important; border-radius:50%!important; }
+    .nb-track{ flex:1; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; }
+    .nb-track::-webkit-scrollbar{ display:none; }
+    .navbar .nl{ flex:1 0 58px; min-width:58px; width:auto; padding:6px 4px 8px; border:0; font-size:11px; scroll-snap-align:center; }
+    body.modal-open .navbar{ transform:translateY(140%); }
+    .navbar{ transition:transform .3s ease; }
+    footer{ padding-bottom:calc(100px + env(safe-area-inset-bottom))!important; }
+  }
+  @media (prefers-reduced-motion: reduce){ .navbar *, .navbar{ transition:none!important; } }
   /* ===== Dec 2026 upgrade ===== */
   :root{ --clay-dark:#B4461A; --clay-btn:#BF4D1D; }
   .sr-only{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
@@ -1090,14 +1130,18 @@
     <div class="brand">
       <a href="#home" aria-label="Veyra Graphics Hub — back to top"><img src="veyra-logo.svg" alt="Veyra Graphics Hub" class="brand-logo" width="137" height="44" decoding="async"></a>
     </div>
-    <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="#work" onclick="closeMenu()">Work</a>
-      <a href="#video-gallery" onclick="closeMenu()">Videos</a>
-      <a href="#skills" onclick="closeMenu()">Services</a>
-      <a href="#about" onclick="closeMenu()">About</a>
-      <a href="#process" onclick="closeMenu()">Process</a>
-      <a href="#reviews" onclick="closeMenu()">Reviews</a>
-      <a href="#faq" onclick="closeMenu()">FAQ</a>
+    <nav class="nav-links navbar" id="navLinks" aria-label="Main">
+      <a href="#home" class="nb-home" aria-label="Home"><img src="leaf-clay.svg" alt="" width="26" height="26"></a>
+      <div class="nb-track">
+        <svg class="nb-wave" aria-hidden="true" focusable="false"><path class="nb-fill"/><path class="nb-line"/></svg>
+      <a href="#work" class="nl"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="nt">Work</span><span class="nd" aria-hidden="true"></span></a>
+      <a href="#video-gallery" class="nl"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></svg><span class="nt">Videos</span><span class="nd" aria-hidden="true"></span></a>
+      <a href="#skills" class="nl"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><span class="nt">Services</span><span class="nd" aria-hidden="true"></span></a>
+      <a href="#about" class="nl"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="nt">About</span><span class="nd" aria-hidden="true"></span></a>
+      <a href="#process" class="nl"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span class="nt">Process</span><span class="nd" aria-hidden="true"></span></a>
+      <a href="#reviews" class="nl"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span class="nt">Reviews</span><span class="nd" aria-hidden="true"></span></a>
+      <a href="#faq" class="nl"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span class="nt">FAQ</span><span class="nd" aria-hidden="true"></span></a>
+      </div>
     </nav>
     <div class="nav-right">
       <a class="btn btn-clay nav-cta" href="https://www.upwork.com/freelancers/~01aba0df4b78fced18" target="_blank" rel="noopener noreferrer">Hire Us on Upwork<span class="sr-only"> (opens in a new tab)</span></a>
@@ -1875,6 +1919,46 @@
   updateNav();
 
 
+
+  // Navigation bar: curved highlight that follows the active section
+  (function(){
+    const track = document.querySelector('.nb-track');
+    if (!track) return;
+    const fill = track.querySelector('.nb-fill'), line = track.querySelector('.nb-line');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = null, target = null, raf = 0;
+    function shape(a, b){
+      const H = track.clientHeight, W = track.scrollWidth, top = 2, s = Math.min(14, (b - a) / 4);
+      const bump = `M${a - s},${H} C${a + s * 0.2},${H} ${a - s * 0.2},${top} ${a + s},${top} L${b - s},${top} C${b + s * 0.2},${top} ${b - s * 0.2},${H} ${b + s},${H}`;
+      fill.setAttribute('d', bump + ' Z');
+      line.setAttribute('d', bump + ` L${W - 14},${H}`);
+      line.style.opacity = 1; fill.style.opacity = 1;
+    }
+    function hide(){ fill.style.opacity = 0; line.style.opacity = 0; cur = null; }
+    function tick(){
+      raf = 0;
+      if (!target){ hide(); return; }
+      if (!cur || still){ cur = target.slice(); }
+      else { cur[0] += (target[0] - cur[0]) * 0.22; cur[1] += (target[1] - cur[1]) * 0.22; }
+      shape(cur[0], cur[1]);
+      if (Math.abs(cur[0] - target[0]) > 0.5 || Math.abs(cur[1] - target[1]) > 0.5) raf = requestAnimationFrame(tick);
+    }
+    function sync(){
+      const a = track.querySelector('.nl.active');
+      if (!a){ target = null; }
+      else {
+        target = [a.offsetLeft + 4, a.offsetLeft + a.offsetWidth - 4];
+        if (track.scrollWidth > track.clientWidth){
+          const want = a.offsetLeft - (track.clientWidth - a.offsetWidth) / 2;
+          if (Math.abs(track.scrollLeft - want) > 30) track.scrollTo({ left: want, behavior: still ? 'auto' : 'smooth' });
+        }
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    new MutationObserver(sync).observe(track, { subtree:true, attributes:true, attributeFilter:['class'] });
+    window.addEventListener('resize', () => { cur = null; sync(); });
+    sync();
+  })();
   // Project filters
   (function(){
     const btns = document.querySelectorAll('.wf-btn');
