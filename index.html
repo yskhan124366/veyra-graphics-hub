@@ -135,6 +135,7 @@
     box-shadow:0 14px 30px -20px rgba(0,0,0,0.2); cursor:pointer;
     padding:0; text-align:left; font:inherit; color:inherit;
     -webkit-appearance:none; appearance:none;
+    transition:transform .25s ease;
   }
   .video-thumb{
     aspect-ratio:16/9; width:100%; position:relative; overflow:hidden;
@@ -204,10 +205,10 @@
   }
   .video-modal.open{ display:flex; }
   .video-modal-inner{
-    width:100%; max-width:960px; background:#000; border-radius:18px; overflow:hidden;
+    width:100%; max-width:960px; background:#000; border-radius:18px; overflow:visible;
     position:relative; box-shadow:0 40px 70px -20px rgba(0,0,0,0.6);
   }
-  .video-modal-inner video{ width:100%; display:block; max-height:80vh; background:#000; }
+  .video-modal-inner video{ width:100%; display:block; max-height:80vh; background:#000; border-radius:18px; }
   .video-modal-close{
     position:absolute; top:-46px; right:0; width:38px; height:38px; border-radius:50%;
     background:var(--cream-2); border:none; color:var(--forest); font-size:18px; font-weight:700;
@@ -223,8 +224,18 @@
     background:rgba(20,18,14,0.92); color:var(--cream-2); text-align:center;
     align-items:center; justify-content:center; flex-direction:column; gap:12px;
     padding:24px; font-size:14px; line-height:1.6;
+    border-radius:18px; pointer-events:none;
   }
   .video-modal-status.show{ display:flex; }
+  .video-modal-status.is-error{ pointer-events:auto; }
+  .video-modal-close{ z-index:6; }
+  @media (max-height:520px){
+    .video-modal{ padding:12px; }
+    .video-modal-inner{ max-width:calc((100vh - 24px) * 16 / 9); }
+    .video-modal-inner video{ max-height:calc(100vh - 24px); }
+    .video-modal-close{ top:10px; right:10px; }
+    .video-modal-title{ display:none; }
+  }
   .video-modal-status .spinner{
     width:34px; height:34px; border-radius:50%;
     border:3px solid rgba(246,239,223,0.25); border-top-color:var(--clay);
@@ -245,10 +256,10 @@
   }
   .image-modal.open{ display:flex; }
   .image-modal-inner{
-    width:100%; max-width:720px; background:var(--cream-2); border-radius:18px; overflow:hidden;
+    width:100%; max-width:720px; background:var(--cream-2); border-radius:18px; overflow:visible;
     position:relative; box-shadow:0 40px 70px -20px rgba(0,0,0,0.6);
   }
-  .image-modal-inner img{ width:100%; display:block; max-height:80vh; object-fit:contain; background:var(--cream); }
+  .image-modal-inner img{ width:100%; display:block; max-height:80vh; max-height:min(80vh, calc(100vh - 140px)); object-fit:contain; background:var(--cream); border-radius:18px; }
   .image-modal-close{
     position:absolute; top:-46px; right:0; width:38px; height:38px; border-radius:50%;
     background:var(--cream-2); border:none; color:var(--forest); font-size:18px; font-weight:700;
@@ -258,6 +269,18 @@
   .image-modal-title{
     position:absolute; top:-46px; left:0; color:var(--cream-2); font-family:'Fraunces',serif;
     font-size:16px; font-weight:600; max-width:70%;
+  }
+  .image-modal-close{ z-index:6; }
+  @media (max-width:460px){
+    .image-modal{ padding:14px; }
+    .image-modal-close{ top:-40px; width:34px; height:34px; font-size:16px; }
+    .image-modal-title{ top:-40px; font-size:13px; max-width:60%; }
+  }
+  @media (max-height:520px){
+    .image-modal{ padding:12px; }
+    .image-modal-inner img{ max-height:calc(100vh - 24px); }
+    .image-modal-close{ top:10px; right:10px; }
+    .image-modal-title{ display:none; }
   }
 
   /* HEADER */
@@ -827,7 +850,7 @@
     .work-arrow{ display:none!important; }
     .wf-btn{ padding:8px 14px; font-size:13px; }
   }
-  .video-thumb picture{ display:block; width:100%; height:100%; }
+  .video-thumb picture{ position:absolute; inset:0; display:block; width:100%; height:100%; z-index:1; }
   .video-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
 
   /* Footer */
@@ -851,6 +874,113 @@
     html{ scroll-behavior:auto; }
     *, *::before, *::after{ animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
   }
+
+  /* ===== Agency upgrade (Dec 2026, round 2) ===== */
+  /* Header: tightens and lifts once the page scrolls */
+  header{ transition:box-shadow .3s ease, background .3s ease; }
+  .nav{ transition:padding .3s ease; }
+  header.is-scrolled{ background:rgba(246,239,223,0.96); box-shadow:0 10px 30px -22px rgba(44,42,34,0.45); }
+  @media (min-width:981px){ header.is-scrolled .nav{ padding-top:10px; padding-bottom:10px; } header.is-scrolled .brand-logo{ height:38px; } }
+  .brand-logo{ transition:height .3s ease; }
+
+  /* Hero: bigger statement, proof row */
+  .hero-greet{ font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--clay-dark); }
+  .hero-copy h1{ font-size:clamp(38px, 5.2vw, 64px); line-height:1.02; letter-spacing:-0.025em; }
+  .hero-copy h1 em{ font-style:italic; font-weight:500; }
+  .hero-actions{ margin-bottom:30px; }
+  .hero-proof{ display:flex; flex-wrap:wrap; gap:0; border-top:1px solid var(--line); padding-top:22px; max-width:500px; }
+  .hero-proof li{ display:flex; flex-direction:column; gap:2px; padding-right:26px; margin-right:26px; border-right:1px solid var(--line); }
+  .hero-proof li:last-child{ border-right:none; margin-right:0; padding-right:0; }
+  .hero-proof strong{ font-family:'Fraunces',serif; font-size:26px; font-weight:600; color:var(--forest); line-height:1.1; }
+  .hero-proof span{ font-size:12px; font-weight:600; color:var(--ink-soft); }
+  @media (max-width:560px){
+    .hero-proof{ display:grid; grid-template-columns:repeat(3,1fr); }
+    .hero-proof li{ padding:0 10px; margin:0; }
+    .hero-proof li:first-child{ padding-left:0; }
+    .hero-proof li:last-child{ padding-right:0; }
+    .hero-proof strong{ font-size:22px; }
+    .hero-proof span{ font-size:11px; line-height:1.35; }
+  }
+
+  /* Marquee of services and industries */
+  .clients{ padding:0!important; background:var(--forest); overflow:hidden; }
+  .marquee{ overflow:hidden; padding:20px 0;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee-track{ display:flex; width:max-content; animation:mq 42s linear infinite; }
+  .mq-group{ display:flex; align-items:center; flex-shrink:0; }
+  .mq-item{ font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:22px; color:var(--cream-2); white-space:nowrap; padding:0 26px; }
+  .mq-dot{ width:7px; height:7px; border-radius:50%; background:var(--clay); flex-shrink:0; }
+  @keyframes mq{ to{ transform:translateX(-50%); } }
+  @media (hover:hover){ .marquee:hover .marquee-track{ animation-play-state:paused; } }
+  @media (max-width:640px){ .mq-item{ font-size:18px; padding:0 18px; } .marquee{ padding:16px 0; } }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{ animation:none; width:auto; flex-wrap:wrap; justify-content:center; }
+    .mq-group{ flex-wrap:wrap; justify-content:center; row-gap:10px; }
+    .mq-group[aria-hidden="true"]{ display:none; }
+  }
+
+  /* Section headings: a little more editorial */
+  .section-head h2, .process-head h2{ font-size:clamp(28px, 3.4vw, 40px); letter-spacing:-0.02em; }
+  .section-head p{ font-size:15px; max-width:480px; }
+
+  /* Track record band */
+  .impact{ background:var(--forest); color:var(--cream-2); padding:76px 0; position:relative; overflow:hidden; }
+  .impact::before{ content:""; position:absolute; inset:0; background:url("hero-pattern.svg") repeat; background-size:120px 120px; opacity:.05; pointer-events:none; }
+  .impact .wrap{ position:relative; }
+  .impact-grid{ display:grid; grid-template-columns:1fr 1.25fr; gap:56px; align-items:center; }
+  .impact .eyebrow{ color:var(--sage); }
+  .impact h2{ font-size:clamp(28px, 3.4vw, 42px); line-height:1.1; color:var(--cream-2); margin:12px 0 16px; letter-spacing:-0.02em; }
+  .impact h2 em{ font-style:italic; font-weight:500; color:var(--sage); }
+  .impact-intro p{ font-size:15px; line-height:1.65; color:rgba(251,247,236,0.75); max-width:400px; }
+  .impact-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:rgba(251,247,236,0.14); border-radius:22px; overflow:hidden; }
+  .impact-stat{ background:var(--forest); padding:30px 28px; display:flex; flex-direction:column; gap:6px; }
+  .impact-stat .n{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(36px, 4vw, 52px); line-height:1; color:var(--cream-2); letter-spacing:-0.02em; }
+  .impact-stat .l{ font-size:13.5px; font-weight:600; color:rgba(251,247,236,0.72); }
+  @media (max-width:980px){ .impact-grid{ grid-template-columns:1fr; gap:34px; } .impact{ padding:60px 0; } }
+  @media (max-width:460px){ .impact-stat{ padding:22px 18px; } }
+
+  /* Case study: challenge / what we did / delivered */
+  .cs-story{ display:flex; flex-direction:column; gap:14px; margin-bottom:18px; }
+  .cs-step p{ margin:4px 0 0!important; }
+  .cs-label{ display:block; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--sage-text); margin-bottom:6px; }
+  .cs-body > .cs-label{ margin-bottom:10px; }
+
+  /* Process band: promises row (was a separate section) */
+  .promise-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:22px; }
+  .promise{ display:flex; gap:14px; align-items:flex-start; background:rgba(251,247,236,0.55); border:1px solid rgba(51,72,47,0.14); border-radius:20px; padding:22px 22px; }
+  .promise-n{ font-family:'Fraunces',serif; font-weight:600; font-size:20px; color:var(--clay-dark); line-height:1.2; flex-shrink:0; }
+  .promise h3{ font-size:15.5px; color:var(--forest); margin-bottom:6px; }
+  .promise p{ font-size:13px; line-height:1.55; color:var(--ink); }
+  @media (max-width:980px){ .promise-row{ grid-template-columns:1fr; } }
+
+  /* Final call to action: dark, confident panel */
+  .contact-panel{ background:radial-gradient(ellipse at 20% 0%, #44603d 0%, var(--forest) 55%, #26371f 100%); border:none; padding:64px 50px; position:relative; }
+  .contact-head h2{ color:var(--cream-2); font-size:clamp(30px, 4vw, 48px); line-height:1.1; letter-spacing:-0.02em; max-width:640px; margin-left:auto; margin-right:auto; }
+  .contact-head h2 em{ font-style:italic; font-weight:500; color:var(--sage); }
+  .contact-head p{ color:rgba(251,247,236,0.78); font-size:15.5px; }
+  .contact-head .pill-badge{ background:rgba(251,247,236,0.12); border-color:rgba(251,247,236,0.2); color:var(--cream-2); }
+  .contact-panel .contact-card{ box-shadow:0 30px 60px -30px rgba(0,0,0,0.5); }
+  @media (max-width:460px){ .contact-panel{ padding:40px 16px; } }
+
+  /* Image viewer: previous / next and counter */
+  .image-modal-nav{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:6; width:46px; height:46px; border-radius:50%;
+    border:none; background:rgba(251,247,236,0.92); color:var(--forest); font-size:30px; line-height:1;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 24px -10px rgba(0,0,0,0.45);
+    -webkit-appearance:none; appearance:none; padding:0 0 4px;
+  }
+  .image-modal-nav.prev{ left:-64px; }
+  .image-modal-nav.next{ right:-64px; }
+  .image-modal-count{ position:absolute; top:-46px; right:52px; height:38px; display:flex; align-items:center; color:var(--cream-2); font-size:13px; font-weight:700; letter-spacing:.04em; }
+  @media (max-width:860px){
+    .image-modal-nav{ width:40px; height:40px; font-size:26px; }
+    .image-modal-nav.prev{ left:8px; }
+    .image-modal-nav.next{ right:8px; }
+  }
+  @media (max-width:460px){ .image-modal-count{ top:-40px; right:46px; height:34px; } }
+  @media (max-height:520px){ .image-modal-count{ display:none; } }
+  @media (max-width:768px){ footer{ padding-bottom:calc(32px + env(safe-area-inset-bottom)); } }
 </style>
 <script type="application/ld+json">
 {
@@ -962,6 +1092,7 @@
     </div>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="#work" onclick="closeMenu()">Work</a>
+      <a href="#video-gallery" onclick="closeMenu()">Videos</a>
       <a href="#skills" onclick="closeMenu()">Services</a>
       <a href="#about" onclick="closeMenu()">About</a>
       <a href="#process" onclick="closeMenu()">Process</a>
@@ -982,7 +1113,7 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="hero-greet">Veyra Graphics Hub</div>
+        <div class="hero-greet">Packaging &amp; Brand Identity Agency</div>
         <h1>Brands people <em>remember</em></h1>
         <ul class="role-list">
           <li>Brand Identity &amp; Logo Design</li>
@@ -996,7 +1127,11 @@
           <a class="btn btn-clay" href="#work">View Our Work</a>
           <a class="btn btn-outline" href="https://www.upwork.com/freelancers/~01aba0df4b78fced18" target="_blank" rel="noopener noreferrer">Hire Us on Upwork<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
-
+        <ul class="hero-proof" aria-label="Our track record">
+          <li><strong>100%</strong><span>Job Success on Upwork</span></li>
+          <li><strong>5.0</strong><span>Average client rating</span></li>
+          <li><strong>7+</strong><span>Years in design</span></li>
+        </ul>
       </div>
       <div class="hero-visual">
         <a class="hero-collage" href="#work" aria-label="See our recent projects">
@@ -1015,18 +1150,8 @@
   </div>
 </section>
 
-<section class="clients">
-  <div class="wrap">
-    <div class="clients-row">
-      <div class="clients-label">Design work across</div>
-      <div class="client-names">
-        <span>Fashion</span>
-        <span>Food &amp; Beverage</span>
-        <span>Real Estate</span>
-        <span>Photography</span>
-      </div>
-    </div>
-  </div>
+<section class="clients" aria-label="What we design and who we design for">
+  <div class="marquee"><div class="marquee-track"><div class="mq-group"><span class="mq-item">Packaging Design</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Brand Identity</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Product Labels</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Print &amp; Editorial</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Social Media Campaigns</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Fashion</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Food &amp; Beverage</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Real Estate</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Photography</span><span class="mq-dot" aria-hidden="true"></span></div><div class="mq-group" aria-hidden="true"><span class="mq-item">Packaging Design</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Brand Identity</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Product Labels</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Print &amp; Editorial</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Social Media Campaigns</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Fashion</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Food &amp; Beverage</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Real Estate</span><span class="mq-dot" aria-hidden="true"></span><span class="mq-item">Photography</span><span class="mq-dot" aria-hidden="true"></span></div></div></div>
 </section>
 
 <section class="about" id="about">
@@ -1042,11 +1167,6 @@
           <div class="f-name">Younas Khan</div>
           <div class="f-role">Founder &amp; Creative Director</div>
           <p>Younas founded Veyra after years of designing for international clients. He leads every project personally, so you get careful listening, open communication, and a simple process from brief to final files.</p>
-        </div>
-        <div class="about-stats">
-          <div><div class="n">150+</div><div class="l">Projects delivered</div></div>
-          <div><div class="n">40+</div><div class="l">Happy clients</div></div>
-          <div><div class="n">7+</div><div class="l">Years in design</div></div>
         </div>
       </div>
     </div>
@@ -1079,6 +1199,7 @@
         <div class="skill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/><path d="m7.5 5.5 9 5"/></svg></div>
         <h3>Packaging &amp; Labels</h3>
         <div class="desc">Boxes, labels and pouches with correct dielines, bleed and CMYK, ready for your printer.</div>
+        <!-- PRICE: add your starting price here, for example <div class="skill-price">From $XXX</div> -->
         <ul class="skill-check">
           <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Product boxes &amp; dielines</li>
           <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Bottle &amp; jar labels</li>
@@ -1089,6 +1210,7 @@
         <div class="skill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
         <h3>Brand Identity</h3>
         <div class="desc">Logos and visual systems that keep a brand consistent everywhere it appears.</div>
+        <!-- PRICE: add your starting price here, for example <div class="skill-price">From $XXX</div> -->
         <ul class="skill-check">
           <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Logo design</li>
           <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Brand guidelines</li>
@@ -1099,6 +1221,7 @@
         <div class="skill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></div>
         <h3>Print &amp; Editorial</h3>
         <div class="desc">Print pieces with strong typography, prepared to the press specs you need.</div>
+        <!-- PRICE: add your starting price here, for example <div class="skill-price">From $XXX</div> -->
         <ul class="skill-check">
           <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Calendars &amp; brochures</li>
           <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Covers &amp; page layouts</li>
@@ -1109,6 +1232,7 @@
         <div class="skill-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div>
         <h3>Social Media &amp; Ads</h3>
         <div class="desc">Campaign visuals and templates that stop the scroll and stay on brand.</div>
+        <!-- PRICE: add your starting price here, for example <div class="skill-price">From $XXX</div> -->
         <ul class="skill-check">
           <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Posts &amp; carousels</li>
           <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span> Ad creatives &amp; posters</li>
@@ -1284,6 +1408,23 @@
   </div>
 </section>
 
+<section class="impact" aria-labelledby="impact-title">
+  <div class="wrap">
+    <div class="impact-grid">
+      <div class="impact-intro">
+        <span class="eyebrow">Track record</span>
+        <h2 id="impact-title">Premium design, built for <em>growing brands.</em></h2>
+        <p>Seven years of packaging, branding and print work for clients around the world, delivered through Upwork.</p>
+      </div>
+      <div class="impact-stats">
+        <div class="impact-stat"><span class="n">7+</span><span class="l">Years in design</span></div>
+        <div class="impact-stat"><span class="n">100%</span><span class="l">Job Success Score on Upwork</span></div>
+        <div class="impact-stat"><span class="n">5.0</span><span class="l">Average client rating on Upwork</span></div>
+        <div class="impact-stat"><span class="n">2019</span><span class="l">Freelancing on Upwork since</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="case-studies" id="case-studies">
   <div class="wrap">
     <div class="section-head">
@@ -1293,13 +1434,17 @@
     </div>
     <article class="cs-card">
       <a class="cs-media" href="case-studies/malaika-perfume.html" aria-label="Open the Malaika Perfume case study">
-        <picture><source type="image/webp" srcset="case-studies/malaika/21-1200.webp"><img src="case-studies/malaika/21.jpg" alt="Malaika Perfume window carton, product box and round sticker" width="2400" height="1678" loading="lazy" decoding="async" style="object-position:50% 60%"></picture>
+        <picture><source type="image/webp" srcset="case-studies/malaika/21-1200.webp"><img src="case-studies/malaika/21-1200.webp" alt="Malaika Perfume window carton, product box and round sticker" width="2400" height="1678" loading="lazy" decoding="async" style="object-position:50% 60%"></picture>
         <span class="tag">Concept render</span>
       </a>
       <div class="cs-body">
         <span class="cs-kicker">Structural packaging &middot; Perfume</span>
         <h3>Malaika Perfume</h3>
-        <p>Malaika needed retail packaging that would make a round branded sticker feel like a premium fragrance gift. We designed a four-part nested system: a window carton, a chair insert, a 3 &times; 3 in product box and the sticker itself, all built on the client's original dielines.</p>
+        <div class="cs-story">
+          <div class="cs-step"><span class="cs-label">The challenge</span><p>Malaika needed retail packaging that would make a round branded sticker feel like a premium fragrance gift.</p></div>
+          <div class="cs-step"><span class="cs-label">What we did</span><p>We designed a four-part nested system: a window carton, a chair insert, a 3 &times; 3 in product box and the sticker itself, all built on the client's original dielines.</p></div>
+        </div>
+        <span class="cs-label">What we delivered</span>
         <ul class="cs-points">
           <li>Every fit checked against the dieline measurements</li>
           <li>Print-ready artwork with a separate gold foil layer</li>
@@ -1393,40 +1538,10 @@
         <p>Final files, guidelines, and everything needed to launch with confidence.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="testimonials" id="testimonials">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Working with us</span>
-      <h2>What Working With Us Looks Like</h2>
-    </div>
-    <div class="test-grid">
-      <div class="test-card">
-        <h3>Clear scope — written brief, fixed timeline</h3>
-        <p class="test-quote">Before any design starts, we agree on a short written brief: what you need, what you get, and when. You always know what is included.</p>
-        <div class="test-person">
-          <div class="test-avatar" aria-hidden="true">01</div>
-          <div><div class="pn">Communication</div><div class="pr">Clear from the first message</div></div>
-        </div>
-      </div>
-      <div class="test-card">
-        <h3>Feedback-driven revisions — every round sharpens the work</h3>
-        <p class="test-quote">Your feedback shapes each revision. Every round is used to make the design sharper, not just different.</p>
-        <div class="test-person">
-          <div class="test-avatar" aria-hidden="true">02</div>
-          <div><div class="pn">Process</div><div class="pr">Revisions with a purpose</div></div>
-        </div>
-      </div>
-      <div class="test-card">
-        <h3>Deadlines that hold — early notice if timing shifts</h3>
-        <p class="test-quote">Deadlines are commitments. If anything could affect the timeline, you hear about it early, not after the date has passed.</p>
-        <div class="test-person">
-          <div class="test-avatar" aria-hidden="true">03</div>
-          <div><div class="pn">Reliability</div><div class="pr">On time, or told early</div></div>
-        </div>
-      </div>
+    <div class="promise-row">
+      <div class="promise"><span class="promise-n">01</span><div><h3>Clear scope</h3><p>A short written brief before any design starts: what you need, what you get, and when.</p></div></div>
+      <div class="promise"><span class="promise-n">02</span><div><h3>Revisions with a purpose</h3><p>Your feedback shapes each round, so every revision makes the design sharper.</p></div></div>
+      <div class="promise"><span class="promise-n">03</span><div><h3>Deadlines that hold</h3><p>If anything could affect the timeline, you hear about it early, not after the date.</p></div></div>
     </div>
   </div>
 </section>
@@ -1437,6 +1552,7 @@
       <span class="eyebrow">Client reviews</span>
       <h2 id="reviews-title">What Our Clients Say</h2>
     </div>
+    <!-- REVIEWS: add more real Upwork reviews here (copy one <figure class="rv-card"> block). Packaging and branding reviews build the most trust. -->
     <div class="rv-grid">
       <figure class="rv-card">
         <div class="rv-stars" role="img" aria-label="Rated 5.0 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span>5.0</span></div>
@@ -1505,9 +1621,9 @@
     <div class="contact-panel">
       <div class="contact-head">
         <span class="pill-badge">Get In Touch</span>
-        <h2>Let's Work Together</h2>
+        <h2>Ready to build a brand people <em>remember?</em></h2>
         <!-- AVAILABILITY: keep in sync with the hero line -->
-        <p>Have a project in mind? Currently accepting new projects for Q1 2027.</p>
+        <p>Tell us about your product. We are currently accepting new projects for Q1 2027.</p>
       </div>
       <div class="contact-cols single">
         <div class="contact-card">
@@ -1545,6 +1661,9 @@
     <div class="image-modal-title" id="imageModalTitle"></div>
     <button class="image-modal-close" type="button" onclick="closeImageModal()" aria-label="Close image"><span aria-hidden="true">✕</span></button>
     <img id="imageModalPic" alt="" width="720" height="720" decoding="async">
+    <button class="image-modal-nav prev" type="button" id="imagePrev" aria-label="Previous project"><span aria-hidden="true">&#8249;</span></button>
+    <button class="image-modal-nav next" type="button" id="imageNext" aria-label="Next project"><span aria-hidden="true">&#8250;</span></button>
+    <div class="image-modal-count" id="imageCount" aria-live="polite"></div>
   </div>
 </div>
 
@@ -1621,13 +1740,18 @@
   let currentVideoSrc = '';
   let currentVideoTitle = '';
 
-  function showVideoStatus(html){
+  function showVideoStatus(html, isError){
+    videoModalStatus.classList.toggle('is-error', !!isError);
     videoModalStatus.innerHTML = html;
     videoModalStatus.classList.add('show');
   }
   function hideVideoStatus(){
-    videoModalStatus.classList.remove('show');
+    videoModalStatus.classList.remove('show', 'is-error');
     videoModalStatus.innerHTML = '';
+  }
+  // Hide the loading cover, but never the error message
+  function hideVideoLoading(){
+    if (!videoModalStatus.classList.contains('is-error')) hideVideoStatus();
   }
 
   function loadAndPlay(src){
@@ -1637,7 +1761,7 @@
     videoModalPlayer.load();
     videoModalPlayer.play().catch(() => {
       // Autoplay was blocked (common on mobile) — controls are still available for manual play.
-      hideVideoStatus();
+      hideVideoLoading();
     });
   }
 
@@ -1662,15 +1786,16 @@
     releaseFocus();
   }
 
-  videoModalPlayer.addEventListener('loadeddata', hideVideoStatus);
-  videoModalPlayer.addEventListener('playing', hideVideoStatus);
+  ['loadeddata', 'canplay', 'playing', 'seeked', 'pause'].forEach(ev => videoModalPlayer.addEventListener(ev, hideVideoLoading));
   videoModalPlayer.addEventListener('waiting', () => {
+    if (videoModalPlayer.paused || !videoModal.classList.contains('open')) return;
     showVideoStatus('<div class="spinner"></div><div>Buffering…</div>');
   });
   videoModalPlayer.addEventListener('error', () => {
     showVideoStatus(
       '<div>This video couldn\'t be loaded.<br>Please check the file was uploaded correctly.</div>' +
-      '<button type="button" class="retry-btn" onclick="retryCurrentVideo()">Try again</button>'
+      '<button type="button" class="retry-btn" onclick="retryCurrentVideo()">Try again</button>',
+      true
     );
   });
   function retryCurrentVideo(){
@@ -1731,7 +1856,7 @@
   // Active nav link on scroll (sections without a link light up their group)
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
-  const group = { 'case-studies':'work', 'video-gallery':'work', 'testimonials':'process', 'contact':'faq' };
+  const group = { 'case-studies':'work', 'contact':'faq' };
   let navTick = false;
   function updateNav(){
     navTick = false;
@@ -1867,18 +1992,112 @@
     const cta = document.getElementById('mobileCta');
     const hero = document.getElementById('home');
     if (!cta || !hero || !('IntersectionObserver' in window)) return;
-    const obs = new IntersectionObserver(([entry]) => {
-      const show = !entry.isIntersecting;
+    // Hidden while the hero, the contact section or the footer is on screen
+    const onScreen = new Set();
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) onScreen.add(en.target); else onScreen.delete(en.target); });
+      const show = onScreen.size === 0;
       cta.classList.toggle('show', show);
       document.body.classList.toggle('cta-visible', show);
     }, {threshold: 0});
-    obs.observe(hero);
+    [hero, document.getElementById('contact'), document.querySelector('footer')].forEach(el => { if (el) obs.observe(el); });
   });
+
+  // ===== Agency upgrade (Dec 2026, round 2) =====
+  // Header tightens once the page scrolls
+  (function(){
+    const header = document.querySelector('header');
+    if (!header) return;
+    let tick = false;
+    const set = () => { tick = false; header.classList.toggle('is-scrolled', window.scrollY > 24); };
+    window.addEventListener('scroll', () => { if (!tick){ tick = true; requestAnimationFrame(set); } }, { passive:true });
+    set();
+  })();
+
+  // Phone menu: also closes on a tap outside it, or when the page scrolls
+  (function(){
+    const nav = document.getElementById('navLinks');
+    const burger = document.getElementById('burgerBtn');
+    if (!nav || !burger) return;
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)) closeMenu();
+    });
+    let startY = null;
+    window.addEventListener('scroll', () => {
+      if (!nav.classList.contains('open')) { startY = null; return; }
+      if (startY === null) startY = window.scrollY;
+      if (Math.abs(window.scrollY - startY) > 60) closeMenu();
+    }, { passive:true });
+  })();
+
+  // Image viewer: previous / next, arrow keys and swipe (follows the active filter)
+  (function(){
+    const prevBtn = document.getElementById('imagePrev');
+    const nextBtn = document.getElementById('imageNext');
+    const countEl = document.getElementById('imageCount');
+    if (!prevBtn || !nextBtn) return;
+    let list = [], idx = -1;
+    const visibleCards = () => [...document.querySelectorAll('.work-card')].filter(c => !c.hidden && c.dataset.img);
+    function paint(){
+      const many = list.length > 1;
+      prevBtn.hidden = nextBtn.hidden = !many;
+      countEl.textContent = many ? (idx + 1) + ' / ' + list.length : '';
+    }
+    function show(i){
+      if (!list.length) return;
+      idx = (i + list.length) % list.length;
+      const c = list[idx];
+      imageModalPic.src = c.dataset.img;
+      imageModalPic.alt = c.dataset.alt || c.dataset.title || '';
+      imageModalTitle.textContent = c.dataset.title || '';
+      paint();
+    }
+    const baseOpen = openImageModal;
+    openImageModal = function(src, title, alt){
+      baseOpen(src, title, alt);
+      list = visibleCards();
+      idx = list.findIndex(c => c.dataset.img === src);
+      paint();
+    };
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); show(idx - 1); });
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); show(idx + 1); });
+    document.addEventListener('keydown', (e) => {
+      if (!imageModal.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+    let sx = null, sy = null;
+    imageModal.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive:true });
+    imageModal.addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? idx + 1 : idx - 1);
+      sx = sy = null;
+    }, { passive:true });
+  })();
+
+  // Phone Back button closes an open video or image instead of leaving the page
+  (function(){
+    let pushed = false;
+    const push = () => { if (!pushed){ history.pushState({ veyraPopup: true }, ''); pushed = true; } };
+    const pop = () => { if (pushed){ pushed = false; history.back(); } };
+    const ov = openVideoModal, cv = closeVideoModal, oi = openImageModal, ci = closeImageModal;
+    openVideoModal = function(src, title){ ov(src, title); push(); };
+    openImageModal = function(src, title, alt){ oi(src, title, alt); push(); };
+    closeVideoModal = function(fromBack){ cv(); if (fromBack !== true) pop(); };
+    closeImageModal = function(fromBack){ ci(); if (fromBack !== true) pop(); };
+    window.addEventListener('popstate', () => {
+      if (!pushed) return;
+      pushed = false;
+      if (videoModal.classList.contains('open')) closeVideoModal(true);
+      if (imageModal.classList.contains('open')) closeImageModal(true);
+    });
+  })();
 </script>
 
 
 <div class="mobile-cta" id="mobileCta">
-  <a href="#contact" class="btn btn-clay">Start a Project →</a>
+  <a href="https://www.upwork.com/freelancers/~01aba0df4b78fced18" class="btn btn-clay" target="_blank" rel="noopener noreferrer">Hire Us on Upwork →<span class="sr-only"> (opens in a new tab)</span></a>
 </div>
 
 </body>
