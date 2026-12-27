@@ -826,7 +826,7 @@
   .navbar .nb-home{ padding:0!important; border:0!important; }
   .navbar .nb-home.active{ background:radial-gradient(circle at 35% 30%, #FFFDF6, #EFE6D0)!important; box-shadow:0 0 0 2px rgba(240,154,112,.85), 0 4px 12px -4px rgba(0,0,0,.45)!important; }
   .nb-track{ position:relative; display:flex; align-items:stretch; padding:0 18px; }
-  .nb-wave{ position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; overflow:hidden; }
+  .nb-wave{ position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
   .nb-fill{ fill:rgba(169,188,150,.16); }
   .nb-line{ fill:none; stroke:url(#nbGrad); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
   .navbar .nl{ position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
@@ -1940,8 +1940,13 @@
       const r = Math.min(16, (b - a) / 3);           // corner radius of the raised tab
       a = Math.max(a, pad + r + 2); b = Math.min(b, W - pad - r - 2);   // keep the whole tab inside the bar
       const k = 0.55;                                 // smooth curve handle
-      clip.setAttribute('x', 0); clip.setAttribute('y', 0); clip.setAttribute('width', W); clip.setAttribute('height', H);
-      clip.setAttribute('rx', Math.min(22, H / 2));
+      // clip to the bar's own rounded outline (inset 2px), so nothing is drawn outside the pill
+      const bar = track.closest('.navbar').getBoundingClientRect(), tr = track.getBoundingClientRect(), sl = track.scrollLeft;
+      const cx = bar.left - tr.left + sl + 2, cy = bar.top - tr.top + 2, cw = bar.width - 4, ch = bar.height - 4;
+      clip.setAttribute('x', cx); clip.setAttribute('y', cy); clip.setAttribute('width', cw); clip.setAttribute('height', ch);
+      clip.setAttribute('rx', ch / 2); clip.setAttribute('ry', ch / 2);
+      // the bottom line stays on the straight part of the bar, never in its rounded ends
+      const minX = Math.max(pad + 6, cx + ch / 2 + 4), maxX = Math.min(W - pad - 6, cx + cw - ch / 2 - 4);
       const L = Math.max(pad + 2, a - r), R = Math.min(W - pad - 2, b + r);
       const bump = `M${L},${base} C${L + r * k},${base} ${a},${base - r * (1 - k)} ${a},${base - r} ` +
                    `L${a},${top + r} C${a},${top + r * (1 - k)} ${a + r * (1 - k)},${top} ${a + r},${top} ` +
@@ -1950,10 +1955,10 @@
       fill.setAttribute('d', bump + ' Z');
       // the accent line: the tab outline plus a short tail on each side that fades out
       const tail = Math.min(70, (b - a));
-      line.setAttribute('d', `M${Math.max(pad + 6, L - tail)},${base} L${L},${base} ` + bump.slice(bump.indexOf('C')) + ` L${Math.min(W - pad - 6, R + tail)},${base}`);
-      grad.setAttribute('x1', Math.max(pad, L - tail)); grad.setAttribute('x2', Math.min(W - pad, R + tail));
+      line.setAttribute('d', `M${Math.min(L, Math.max(minX, L - tail))},${base} L${L},${base} ` + bump.slice(bump.indexOf('C')) + ` L${Math.max(R, Math.min(maxX, R + tail))},${base}`);
+      grad.setAttribute('x1', Math.min(L, Math.max(minX, L - tail))); grad.setAttribute('x2', Math.max(R, Math.min(maxX, R + tail)));
       grad.setAttribute('y1', 0); grad.setAttribute('y2', 0);
-      const x1 = Math.max(pad, L - tail), span = Math.max(1, Math.min(W - pad, R + tail) - x1);
+      const x1 = Math.min(L, Math.max(minX, L - tail)), span = Math.max(1, Math.max(R, Math.min(maxX, R + tail)) - x1);
       track.querySelector('.g1').setAttribute('offset', Math.max(0.01, (L - x1) / span));
       track.querySelector('.g3').setAttribute('offset', Math.min(0.99, (R - x1) / span));
       track.querySelector('.g2').setAttribute('offset', ((L + R) / 2 - x1) / span);
@@ -1983,6 +1988,7 @@
     }
     new MutationObserver(sync).observe(track, { subtree:true, attributes:true, attributeFilter:['class'] });
     window.addEventListener('resize', () => { cur = null; sync(); });
+    track.addEventListener('scroll', () => { if (cur) shape(cur[0], cur[1]); }, { passive:true });
     sync();
   })();
   // Project filters
