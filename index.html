@@ -813,6 +813,7 @@
 
 
 
+
   /* Logo: 3D flip while the mouse is over it */
   .brand a{ perspective:700px; }
   .brand-logo{ transform-style:preserve-3d; backface-visibility:visible; will-change:transform; }
@@ -830,13 +831,7 @@
   h2.hw .ch{ display:inline-block; }
   @keyframes chIn{ from{ opacity:0; transform:translateY(.32em) rotate(4deg); filter:blur(5px); } to{ opacity:1; transform:none; filter:none; } }
   h2.hw.typing .ch{ animation:chIn .55s cubic-bezier(.2,.75,.25,1) both; animation-delay:calc(var(--i) * 28ms); }
-  h2.hw{ position:relative; }
-  h2.hw::after{ content:""; position:absolute; left:50%; bottom:-10px; width:64px; height:3px; margin-left:-32px; border-radius:3px;
-    background:linear-gradient(90deg, var(--sage), var(--clay)); transform:scaleX(0); transform-origin:left; }
-  h2.hw-left::after{ left:0; margin-left:0; }
-  h2.hw.typing::after{ animation:hwLine .9s cubic-bezier(.65,0,.35,1) both; animation-delay:calc(var(--n) * 28ms); }
-  @keyframes hwLine{ 0%{ transform:scaleX(0); opacity:1; } 60%{ transform:scaleX(1); opacity:1; } 100%{ transform:scaleX(1); opacity:0; } }
-  @media (prefers-reduced-motion: reduce){ h2.hw.typing .ch, h2.hw.typing::after{ animation:none!important; } }
+  @media (prefers-reduced-motion: reduce){ h2.hw.typing .ch{ animation:none!important; } }
   /* ===== Dark pill navigation bar (Dec 2026) ===== */
   .navbar{ --nb-ink:rgba(246,239,223,.74); --nb-on:#FBF7EC; --nb-accent:#F09A70;
     display:flex; align-items:center; gap:8px; border-radius:100px; padding:5px 8px 5px 5px;
@@ -1054,6 +1049,46 @@
   @media (max-width:460px){ .image-modal-count{ top:-40px; right:46px; height:34px; } }
   @media (max-height:520px){ .image-modal-count{ display:none; } }
   @media (max-width:768px){ footer{ padding-bottom:calc(32px + env(safe-area-inset-bottom)); } }
+
+  /* ===== Glossy finish: buttons, filters and the menu bar ===== */
+  .btn, .wf-btn{ position:relative; overflow:hidden; isolation:isolate; }
+  .btn-clay{
+    background:linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.10) 46%, rgba(0,0,0,0) 54%, rgba(0,0,0,.12) 100%), var(--clay-btn);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 5px rgba(90,30,8,.28), 0 10px 22px -10px rgba(191,77,29,.65);
+    border:1px solid rgba(120,40,10,.25);
+  }
+  @media (hover:hover){ .btn-clay:hover{ background:linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.10) 46%, rgba(0,0,0,0) 54%, rgba(0,0,0,.14) 100%), #A63F16; } }
+  .btn-outline{
+    background:linear-gradient(180deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,.25) 50%, rgba(255,255,255,0) 52%), rgba(251,247,236,.6);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 5px rgba(51,72,47,.12), 0 8px 18px -12px rgba(51,72,47,.45);
+  }
+  @media (hover:hover){ .btn-outline:hover{ background:linear-gradient(180deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.08) 48%, rgba(0,0,0,0) 52%, rgba(0,0,0,.12) 100%), var(--forest); } }
+  .wf-btn{
+    background:linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 52%), var(--cream-2);
+    box-shadow:inset 0 1px 0 #fff, inset 0 -2px 4px rgba(51,72,47,.08), 0 4px 10px -8px rgba(51,72,47,.5);
+  }
+  .wf-btn.is-on{
+    background:linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.08) 48%, rgba(0,0,0,0) 52%, rgba(0,0,0,.14) 100%), var(--forest);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 5px rgba(0,0,0,.25), 0 8px 16px -10px rgba(33,48,30,.7);
+  }
+  /* shine that sweeps across on hover */
+  .btn::after, .wf-btn::after, .navbar::after{
+    content:""; position:absolute; top:0; bottom:0; left:-60%; width:45%; pointer-events:none; z-index:2;
+    background:linear-gradient(105deg, transparent 0%, rgba(255,255,255,.38) 50%, transparent 100%);
+    transform:skewX(-18deg) translateX(0); opacity:0;
+  }
+  @media (hover:hover) and (prefers-reduced-motion: no-preference){
+    .btn:hover::after, .wf-btn:hover::after{ animation:gloss .8s ease forwards; }
+    .navbar:hover::after{ animation:gloss 1.4s ease forwards; }
+  }
+  @keyframes gloss{ 0%{ opacity:0; transform:skewX(-18deg) translateX(0); } 15%{ opacity:1; } 100%{ opacity:0; transform:skewX(-18deg) translateX(420%); } }
+  /* the menu bar: glass with a glossy top highlight */
+  .navbar{ overflow:hidden; }
+  @media (min-width:981px){ .navbar{ position:relative; } }
+  .navbar::before{ content:""; position:absolute; left:10px; right:10px; top:1px; height:48%; border-radius:100px 100px 40px 40px / 100px 100px 20px 20px;
+    background:linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.03)); pointer-events:none; z-index:0; }
+  .navbar > *{ position:relative; z-index:1; }
+  .nb-home{ background:radial-gradient(circle at 50% 18%, rgba(255,255,255,.22), rgba(255,255,255,0) 55%), linear-gradient(145deg, rgba(40,42,28,.55), rgba(70,82,50,.35)); }
 </style>
 <script type="application/ld+json">
 {
@@ -2042,9 +2077,7 @@
         });
       };
       wrap(h);
-      h.style.setProperty('--n', i);
       h.classList.add('hw');
-      if (/^(left|start)$/.test(getComputedStyle(h).textAlign)) h.classList.add('hw-left');
       let busy = false;
       const play = () => {
         if (busy) return; busy = true;
