@@ -820,11 +820,13 @@
     border:1px solid rgba(169,188,150,.28);
     box-shadow:0 16px 34px -18px rgba(33,40,22,.7), inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.18); }
   .nb-home{ flex:none; width:46px; height:46px; border-radius:50%; display:grid; place-items:center;
-    background:radial-gradient(circle at 35% 30%, #FFFDF6, #EFE6D0); box-shadow:0 4px 12px -4px rgba(0,0,0,.45), inset 0 -2px 4px rgba(82,98,58,.18);
-    transition:transform .25s ease; }
-  .nb-home img{ width:30px; height:30px; max-width:none; display:block; }
-  .navbar .nb-home{ padding:0!important; border:0!important; }
-  .navbar .nb-home.active{ background:radial-gradient(circle at 35% 30%, #FFFDF6, #EFE6D0)!important; box-shadow:0 0 0 2px rgba(240,154,112,.85), 0 4px 12px -4px rgba(0,0,0,.45)!important; }
+    background:linear-gradient(145deg, rgba(40,42,28,.55), rgba(70,82,50,.35));
+    border:1px solid rgba(169,188,150,.30)!important;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.35), inset 0 -1px 0 rgba(255,255,255,.08), 0 1px 0 rgba(255,255,255,.06);
+    transition:transform .25s ease, box-shadow .25s ease; }
+  .nb-home img{ width:30px; height:30px; max-width:none; display:block; filter:drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+  .navbar .nb-home{ padding:0!important; }
+  .navbar .nb-home.active{ background:linear-gradient(145deg, rgba(40,42,28,.55), rgba(70,82,50,.35))!important; border-color:rgba(240,154,112,.75)!important; box-shadow:inset 0 2px 5px rgba(0,0,0,.35), 0 0 0 3px rgba(240,154,112,.16)!important; }
   .nb-track{ position:relative; display:flex; align-items:stretch; padding:0 18px; }
   .nb-wave{ position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
   .nb-fill{ fill:rgba(169,188,150,.16); }
@@ -848,7 +850,7 @@
     .nav-cta{ display:inline-flex!important; }
     .navbar{ display:flex!important; position:fixed; z-index:80; top:auto; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom));
       flex-direction:row; border:0; padding:6px; gap:6px; }
-    .navbar .nb-home{ flex:none; width:44px!important; height:44px; padding:0!important; border:0!important; border-radius:50%!important; }
+    .navbar .nb-home{ flex:none; width:44px!important; height:44px; padding:0!important; border:1px solid rgba(169,188,150,.30)!important; border-radius:50%!important; }
     .nb-track{ flex:1; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; }
     .nb-track::-webkit-scrollbar{ display:none; }
     .navbar .nl{ flex:1 0 58px; min-width:58px; width:auto; padding:6px 4px 8px; border:0; font-size:11px; scroll-snap-align:center; }
@@ -1137,7 +1139,7 @@
       <a href="#home" aria-label="Veyra Graphics Hub — back to top"><img src="veyra-logo.svg" alt="Veyra Graphics Hub" class="brand-logo" width="137" height="44" decoding="async"></a>
     </div>
     <nav class="nav-links navbar" id="navLinks" aria-label="Main">
-      <a href="#home" class="nb-home" aria-label="Home"><img src="favicon.svg" alt="" width="34" height="34"></a>
+      <a href="#home" class="nb-home" aria-label="Home"><img src="leaf-cream.svg" alt="" width="34" height="34"></a>
       <div class="nb-track">
         <svg class="nb-wave" aria-hidden="true" focusable="false"><defs><clipPath id="nbClip"><rect class="nb-clip" rx="18"/></clipPath><linearGradient id="nbGrad" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E08A62" stop-opacity="0"/><stop class="g1" offset=".3" stop-color="#F09A70"/><stop class="g2" offset=".5" stop-color="#F09A70"/><stop class="g3" offset=".7" stop-color="#F09A70"/><stop offset="1" stop-color="#E08A62" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#nbClip)"><path class="nb-fill"/><path class="nb-line"/></g></svg>
       <a href="#about" class="nl"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c.9-3.6 3.7-5.8 7.2-5.8s6.3 2.2 7.2 5.8"/></svg><span class="nt">About</span><span class="nd" aria-hidden="true"></span></a>
