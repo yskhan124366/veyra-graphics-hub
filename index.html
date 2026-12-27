@@ -812,6 +812,31 @@
   footer{ background:#DDD0B3; padding-top:32px; }
 
 
+
+  /* Logo: 3D flip while the mouse is over it */
+  .brand a{ perspective:700px; }
+  .brand-logo{ transform-style:preserve-3d; backface-visibility:visible; will-change:transform; }
+  @keyframes logoFlip{
+    0%{ transform:rotateY(0deg); }
+    55%{ transform:rotateY(360deg); }
+    100%{ transform:rotateY(360deg); }
+  }
+  @media (hover:hover) and (prefers-reduced-motion: no-preference){
+    .brand a:hover .brand-logo, .brand a:focus-visible .brand-logo{ animation:logoFlip 2.2s cubic-bezier(.65,0,.35,1) infinite; }
+  }
+
+  /* Section headings: letters write in again on hover */
+  h2.hw .w{ display:inline-block; white-space:nowrap; }
+  h2.hw .ch{ display:inline-block; }
+  @keyframes chIn{ from{ opacity:0; transform:translateY(.32em) rotate(4deg); filter:blur(5px); } to{ opacity:1; transform:none; filter:none; } }
+  h2.hw.typing .ch{ animation:chIn .55s cubic-bezier(.2,.75,.25,1) both; animation-delay:calc(var(--i) * 28ms); }
+  h2.hw{ position:relative; }
+  h2.hw::after{ content:""; position:absolute; left:50%; bottom:-10px; width:64px; height:3px; margin-left:-32px; border-radius:3px;
+    background:linear-gradient(90deg, var(--sage), var(--clay)); transform:scaleX(0); transform-origin:left; }
+  h2.hw-left::after{ left:0; margin-left:0; }
+  h2.hw.typing::after{ animation:hwLine .9s cubic-bezier(.65,0,.35,1) both; animation-delay:calc(var(--n) * 28ms); }
+  @keyframes hwLine{ 0%{ transform:scaleX(0); opacity:1; } 60%{ transform:scaleX(1); opacity:1; } 100%{ transform:scaleX(1); opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ h2.hw.typing .ch, h2.hw.typing::after{ animation:none!important; } }
   /* ===== Dark pill navigation bar (Dec 2026) ===== */
   .navbar{ --nb-ink:rgba(246,239,223,.74); --nb-on:#FBF7EC; --nb-accent:#F09A70;
     display:flex; align-items:center; gap:8px; border-radius:100px; padding:5px 8px 5px 5px;
@@ -1992,6 +2017,43 @@
     window.addEventListener('resize', () => { cur = null; sync(); });
     track.addEventListener('scroll', () => { if (cur) shape(cur[0], cur[1]); }, { passive:true });
     sync();
+  })();
+
+  // Section headings: on hover (or tap) the letters write in again from start to end
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('main h2').forEach(h => {
+      if (h.closest('.navbar')) return;
+      h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+      let i = 0;
+      const wrap = (node) => {
+        [...node.childNodes].forEach(n => {
+          if (n.nodeType === 3){
+            const frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(part => {
+              if (!part) return;
+              if (/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+              const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+              [...part].forEach(c => { const ch = document.createElement('span'); ch.className = 'ch'; ch.textContent = c; ch.style.setProperty('--i', i++); w.appendChild(ch); });
+              frag.appendChild(w);
+            });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1){ wrap(n); }
+        });
+      };
+      wrap(h);
+      h.style.setProperty('--n', i);
+      h.classList.add('hw');
+      if (/^(left|start)$/.test(getComputedStyle(h).textAlign)) h.classList.add('hw-left');
+      let busy = false;
+      const play = () => {
+        if (busy) return; busy = true;
+        h.classList.remove('typing'); void h.offsetWidth; h.classList.add('typing');
+        setTimeout(() => { busy = false; }, i * 28 + 600);
+      };
+      h.addEventListener('mouseenter', play);
+      h.addEventListener('touchstart', play, { passive:true });
+    });
   })();
   // Project filters
   (function(){
